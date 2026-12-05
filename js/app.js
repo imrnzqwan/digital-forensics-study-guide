@@ -16,6 +16,14 @@ const CHAPTERS = [
   { id: "ch08",    file: "notes/ch08.md",    title: "Chapter 8: Report Writing & Expert Witness" },
 ];
 
+const EXTRA_PAGES = [
+  { id: "crash-course",   file: "notes/crash-course.md",   title: "Crash Course — Start Here", icon: "⚡" },
+  { id: "pastpaper-sem1", file: "notes/pastpaper-sem1.md", title: "Past Paper — Sem 1 2025/26 (Answered)", icon: "📄" },
+  { id: "pastpaper-sem2", file: "notes/pastpaper-sem2.md", title: "Past Paper — Sem 2 2025/26 (Answered)", icon: "📄" },
+];
+
+const ALL_PAGES = CHAPTERS.concat(EXTRA_PAGES);
+
 const state = {
   raw: {},        // id -> raw markdown text
   html: {},       // id -> rendered html string
@@ -52,19 +60,19 @@ function toggleTheme(){
 }
 
 async function fetchAll(){
-  const results = await Promise.all(CHAPTERS.map(async (c) => {
+  const results = await Promise.all(ALL_PAGES.map(async (c) => {
     try{
       const res = await fetch(c.file);
       const text = await res.text();
       return [c.id, text];
     }catch(e){
-      return [c.id, `# ${c.title}\n\n*Could not load this chapter's notes.*`];
+      return [c.id, `# ${c.title}\n\n*Could not load this page's notes.*`];
     }
   }));
   for (const [id, text] of results) state.raw[id] = text;
 
   marked.setOptions({ gfm: true, breaks: false });
-  for (const c of CHAPTERS){
+  for (const c of ALL_PAGES){
     let htmlOut = marked.parse(state.raw[c.id] || "");
     htmlOut = wrapCallouts(htmlOut);
     state.html[c.id] = htmlOut;
@@ -150,7 +158,7 @@ function getExamQuestions(id){
 }
 
 function chapterTitle(id){
-  const c = CHAPTERS.find(c => c.id === id);
+  const c = ALL_PAGES.find(c => c.id === id);
   return c ? c.title : id;
 }
 
@@ -166,6 +174,30 @@ function renderSidebar(){
     li.innerHTML = `<a href="#/chapter/${c.id}"><span class="chk">${state.progress[c.id] ? "✓" : ""}</span><span>${idx+1}. ${c.title.replace(/^Chapter\s*\d+[A-Z]?:\s*/,"")}</span></a>`;
     list.appendChild(li);
   });
+
+  const crashList = $("#crash-list");
+  if (crashList){
+    crashList.innerHTML = "";
+    const crash = EXTRA_PAGES.find(p => p.id === "crash-course");
+    const li = document.createElement("li");
+    li.className = "nav-item";
+    li.dataset.id = crash.id;
+    li.innerHTML = `<a href="#/chapter/${crash.id}"><span>${crash.icon}</span><span>${crash.title}</span></a>`;
+    crashList.appendChild(li);
+  }
+
+  const paperList = $("#pastpaper-list");
+  if (paperList){
+    paperList.innerHTML = "";
+    EXTRA_PAGES.filter(p => p.id.startsWith("pastpaper-")).forEach(p => {
+      const li = document.createElement("li");
+      li.className = "nav-item";
+      li.dataset.id = p.id;
+      li.innerHTML = `<a href="#/chapter/${p.id}"><span>${p.icon}</span><span>${p.title.replace("Past Paper — ", "")}</span></a>`;
+      paperList.appendChild(li);
+    });
+  }
+
   updateProgressBar();
 }
 
@@ -188,12 +220,20 @@ function renderHome(){
   $("#content").innerHTML = `
     <div class="home-hero">
       <h1>CCSB5223 — Digital Forensics Final Exam Study Guide</h1>
-      <p>Condensed, exam-focused notes built from all 11 lecture decks (Chapters 1–8). Each chapter page highlights definitions, processes, and an <strong>Exam-Focus Summary</strong> with likely exam points. Use Flashcards to drill definitions and the Exam Bank to self-test with every "Potential Exam Question" collected across chapters.</p>
+      <p>Condensed, exam-focused notes built from all 11 lecture decks (Chapters 1–8), plus a Crash Course and fully-answered Sem 1 &amp; Sem 2 (2025/26) past papers. Each chapter page highlights definitions, processes, and an <strong>Exam-Focus Summary</strong>. Use Flashcards to drill definitions and the Exam Bank to self-test.</p>
       <div class="home-stats">
         <div><b>${total}</b>chapter sections</div>
         <div><b>${totalDefs}+</b>key definitions</div>
         <div><b>${totalQ}+</b>practice questions</div>
+        <div><b>2</b>past papers answered</div>
       </div>
+    </div>
+    <div class="home-grid" style="margin-bottom:22px;">
+      ${EXTRA_PAGES.map(p => `
+        <div class="home-card" data-id="${p.id}" style="border-color:var(--accent);">
+          <div class="num">${p.icon} ${p.id === "crash-course" ? "Haven't started yet?" : "Past Year Paper"}</div>
+          <h3>${p.title}</h3>
+        </div>`).join("")}
     </div>
     <div class="home-grid">
       ${CHAPTERS.map((c,idx) => `
@@ -207,12 +247,13 @@ function renderHome(){
 }
 
 function renderChapter(id){
-  const idx = CHAPTERS.findIndex(c => c.id === id);
+  const group = CHAPTERS.some(c => c.id === id) ? CHAPTERS : EXTRA_PAGES;
+  const idx = group.findIndex(c => c.id === id);
   if (idx === -1){ renderHome(); return; }
   setActiveNav(id);
-  const c = CHAPTERS[idx];
-  const prev = CHAPTERS[idx-1];
-  const next = CHAPTERS[idx+1];
+  const c = group[idx];
+  const prev = group[idx-1];
+  const next = group[idx+1];
   $("#content").innerHTML = `
     <div class="chapter-card" id="chapter-body">
       ${state.html[id]}
@@ -327,7 +368,7 @@ function runSearch(query){
   if (!q){ return null; }
   const qLower = q.toLowerCase();
   const hits = [];
-  CHAPTERS.forEach(c => {
+  ALL_PAGES.forEach(c => {
     const plain = stripMd(state.raw[c.id] || "");
     const lower = plain.toLowerCase();
     let idx = 0;
@@ -374,6 +415,7 @@ function navigate(path){
 function handleRoute(){
   const hash = window.location.hash.replace(/^#/, "") || "/";
   closeSidebarMobile();
+  window.scrollTo(0,0);
   if (hash === "/" || hash === ""){
     renderHome();
   } else if (hash.startsWith("/chapter/")){
