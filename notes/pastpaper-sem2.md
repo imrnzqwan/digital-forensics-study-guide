@@ -101,6 +101,36 @@ Request the cloud provider's server-side logs (via subpoena/legal process where 
 
 *Figure 1 hex dump: `AA BB CC DD 00 10 4A 46 49 46 00 01 01 01 00 60 ... FF DB 00 43 ...`*
 
+**Visualised — the first 4 bytes are what gives it away:**
+
+<p style="margin:14px 0 4px;font-size:0.85rem;color:var(--text-dim);font-weight:600">🚩 Figure 1, as found on disk:</p>
+<div class="hex-row">
+  <div class="hex-byte bad">AA</div>
+  <div class="hex-byte bad">BB</div>
+  <div class="hex-byte bad">CC</div>
+  <div class="hex-byte bad">DD</div>
+  <div class="hex-byte">00</div>
+  <div class="hex-byte">10</div>
+  <div class="hex-byte">4A</div>
+  <div class="hex-byte">46</div>
+  <div class="hex-byte">49</div>
+  <div class="hex-byte">46</div>
+  <div class="hex-byte">…</div>
+  <div class="hex-byte good">FF</div>
+  <div class="hex-byte good">DB</div>
+  <div class="hex-byte">00</div>
+  <div class="hex-byte">43</div>
+  <div class="hex-byte">…</div>
+</div>
+<p style="margin:14px 0 4px;font-size:0.85rem;color:var(--text-dim);font-weight:600">✅ What a valid JPEG must start with (SOI + APP0):</p>
+<div class="hex-row">
+  <div class="hex-byte good">FF</div>
+  <div class="hex-byte good">D8</div>
+  <div class="hex-byte good">FF</div>
+  <div class="hex-byte good">E0</div>
+</div>
+<p style="margin:4px 0 14px;font-size:0.85rem;color:var(--text-dim)">Only the leading 4 bytes were swapped out — <code>JFIF</code> and the quantization-table marker <code>FF DB 00 43</code> survive untouched further in, which is why the file is recoverable rather than corrupted.</p>
+
 **(a) How does metadata help determine whether a JPEG has been modified? [2 marks]**
 A standard JPEG carries structural markers at predictable positions (e.g. the `JFIF`/`EXIF` header right after the Start-of-Image marker). If these markers are missing, reordered, or inconsistent with the file's actual content/structure — or the file's declared type doesn't match its real signature — that mismatch is a strong indicator the file was deliberately edited or tampered with.
 
@@ -132,6 +162,20 @@ The surviving `JFIF` string confirms this file was originally created as a stand
 
 **(c) Reconstruct the sequence of events and outline the court-ready report. [6 marks]**
 Build one chronological timeline: **after-hours login (Event Logs) → USB device connected (Registry) → confidential files accessed then deleted (file-system timestamps) → archiving tool executed (Prefetch) → deleted ZIP archives recovered (file carving) → cloud file-sharing site visited (browser history) → fragments of the uploaded documents found in temporary internet files → late-night large outbound encrypted transfer to the overseas IP (network/firewall logs) → phone connects to company Wi-Fi in the same window, holding the cloud app and screenshots of the design docs → emails sent to an unknown external contact with an encrypted attachment.**
+
+**Visualised — the same chain, as a court-ready timeline:**
+
+<div class="timeline">
+  <div class="timeline-item"><div class="timeline-dot">1</div><div class="timeline-content"><b>After-hours login</b><span class="tl-sub">Event Logs — outside normal working hours</span></div></div>
+  <div class="timeline-item"><div class="timeline-dot">2</div><div class="timeline-content"><b>USB device connected</b><span class="tl-sub">Registry — USBSTOR key</span></div></div>
+  <div class="timeline-item"><div class="timeline-dot">3</div><div class="timeline-content"><b>Confidential files accessed, then deleted</b><span class="tl-sub">File-system timestamps</span></div></div>
+  <div class="timeline-item"><div class="timeline-dot">4</div><div class="timeline-content"><b>Archiving tool executed</b><span class="tl-sub">Prefetch entries</span></div></div>
+  <div class="timeline-item"><div class="timeline-dot">5</div><div class="timeline-content"><b>Deleted ZIP archives recovered</b><span class="tl-sub">File carving</span></div></div>
+  <div class="timeline-item"><div class="timeline-dot">6</div><div class="timeline-content"><b>Cloud file-sharing site visited</b><span class="tl-sub">Browser history + temporary internet files (document fragments)</span></div></div>
+  <div class="timeline-item"><div class="timeline-dot">7</div><div class="timeline-content"><b>Large encrypted outbound transfer, late night</b><span class="tl-sub">Network/firewall logs — overseas IP</span></div></div>
+  <div class="timeline-item"><div class="timeline-dot">8</div><div class="timeline-content"><b>Phone joins company Wi-Fi, same window</b><span class="tl-sub">Mobile extraction — holds cloud app + screenshots of the design docs</span></div></div>
+  <div class="timeline-item"><div class="timeline-dot">9</div><div class="timeline-content"><b>Emails sent to unknown external contact</b><span class="tl-sub">Encrypted attachment</span></div></div>
+</div>
 
 Because these are independent evidence sources (host, network, mobile, email) that all align to the same narrow time windows, they corroborate each other and support the conclusion that Daniel exfiltrated data through multiple channels.
 

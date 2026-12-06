@@ -128,6 +128,17 @@ From: "Finance Department" <sender@fakecompany.com>
 Reply-To: sender@fraud-mail.net
 Subject: Urgent: Account Verification Required
 ```
+
+**Visualised — same header, each red flag called out:**
+
+<div class="annotated-block">
+  <div class="annotated-line"><code>Received: from mail.fakecompany.com (unknown [203.81.40.55])</code><span class="flag">🚩 Unresolvable sender host</span></div>
+  <div class="annotated-line"><code>Received-SPF: Fail (domain of sender@fakecompany.com does not...)</code><span class="flag">🚩 SPF authentication failed</span></div>
+  <div class="annotated-line"><code>From: "Finance Department" &lt;sender@fakecompany.com&gt;</code><span class="flag">🚩 Spoofed display name</span></div>
+  <div class="annotated-line"><code>Reply-To: sender@fraud-mail.net</code><span class="flag">🚩 Reply-To ≠ From domain</span></div>
+  <div class="annotated-line"><code>Subject: Urgent: Account Verification Required</code><span class="flag">🚩 Urgency / social engineering</span></div>
+</div>
+
 1. **`Received-SPF: Fail`** — the receiving server itself confirms that `fakecompany.com` is **not authorised** to send mail as the claimed sender domain. This is a direct, server-verified spoofing signal.
 2. **`Reply-To` domain (`fraud-mail.net`) does not match the `From` domain (`fakecompany.com`)** — a classic phishing technique: the visible sender looks plausible, but any reply is silently redirected to a completely different attacker-controlled mailbox.
 3. **The sending host `mail.fakecompany.com` resolves from an "unknown" host at IP `203.81.40.55`** — an unverifiable/unresolvable sending infrastructure that doesn't match the legitimate supplier's real mail servers, combined with an urgency-driven subject line ("Urgent: Account Verification Required") typical of social engineering.

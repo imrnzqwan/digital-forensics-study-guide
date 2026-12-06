@@ -14,6 +14,19 @@ Both real papers follow an identical structure — expect this again:
 | B | 5 structured questions, each split into (a)/(b)/(c) | 50 | "Explain/Describe/Discuss N things" — mark allocation = (marks ÷ N) per point, so write exactly N clearly separated points |
 | C | 1 big case study | 20 | Apply the full investigation methodology + name real tools to a messy, realistic scenario |
 
+<div class="weight-bar">
+  <div class="weight-seg" style="width:30%;background:#2563eb">A · 30</div>
+  <div class="weight-seg" style="width:50%;background:#7c3aed">B · 50</div>
+  <div class="weight-seg" style="width:20%;background:#f0b429">C · 20</div>
+</div>
+<div class="weight-legend">
+  <span><i style="background:#2563eb"></i> Section A — MCQ (30 marks)</span>
+  <span><i style="background:#7c3aed"></i> Section B — Structured (50 marks)</span>
+  <span><i style="background:#f0b429"></i> Section C — Case study (20 marks)</span>
+</div>
+
+Half the paper is Section B — that's where careful, countable-point writing wins or loses the most marks.
+
 **Golden rule for Section B:** if it says "Explain THREE (3) reasons [6 marks]", that is **2 marks per reason**. Write exactly 3 labelled points (bold the keyword), 1–2 sentences each. Don't write one giant paragraph — markers scan for countable points.
 
 **Golden rule for Section C:** always explicitly map evidence in the story → which **phase** (Identification/Preservation/Collection/Examination/Analysis/Presentation) it belongs to, and → which **named tool** you'd use. Case studies are marked on whether you *connect* the scenario details to real methodology, not generic theory.
@@ -37,7 +50,50 @@ If you only have 1 hour, know these cold:
 11. **Ethics**: if you find personal/irrelevant material while examining evidence, you **exclude it from the report but still document that you found it** — you never delete it, share it, or publish it.
 12. **Quality assurance / forensic readiness** are "why does this matter" essay questions — QA = accuracy, admissibility, reproducibility, credibility; Forensic readiness = an organisation pre-preparing (centralised logging, policies, trained staff) so that evidence is usable *before* an incident even happens.
 
+### Visualised: The Investigation Process (Point 1)
+
+<div class="flow-diagram">
+  <div class="flow-step"><div class="flow-icon">🔎</div><div class="flow-label">Identification</div><div class="flow-sub">spot the evidence</div></div>
+  <span class="flow-arrow h-only">→</span><span class="flow-arrow v-only">↓</span>
+  <div class="flow-step"><div class="flow-icon">🔒</div><div class="flow-label">Preservation</div><div class="flow-sub">keep it unaltered</div></div>
+  <span class="flow-arrow h-only">→</span><span class="flow-arrow v-only">↓</span>
+  <div class="flow-step"><div class="flow-icon">📥</div><div class="flow-label">Collection</div><div class="flow-sub">image / extract it</div></div>
+  <span class="flow-arrow h-only">→</span><span class="flow-arrow v-only">↓</span>
+  <div class="flow-step"><div class="flow-icon">🧪</div><div class="flow-label">Examination</div><div class="flow-sub">process the copy</div></div>
+  <span class="flow-arrow h-only">→</span><span class="flow-arrow v-only">↓</span>
+  <div class="flow-step"><div class="flow-icon">🧩</div><div class="flow-label">Analysis</div><div class="flow-sub">interpret findings</div></div>
+  <span class="flow-arrow h-only">→</span><span class="flow-arrow v-only">↓</span>
+  <div class="flow-step"><div class="flow-icon">📑</div><div class="flow-label">Presentation</div><div class="flow-sub">report / court</div></div>
+</div>
+
+### Visualised: Order of Volatility (Point 3)
+
+Collect evidence top-to-bottom — the top disappears first:
+
+<div class="pyramid">
+  <div class="pyramid-level" style="width:40%;background:#b91c1c"><span class="lvl-num">1</span><b>Cache</b> — gone in milliseconds</div>
+  <div class="pyramid-level" style="width:52%;background:#c2410c"><span class="lvl-num">2</span><b>RAM</b> — gone on power-off</div>
+  <div class="pyramid-level" style="width:64%;background:#b45309"><span class="lvl-num">3</span><b>Paging / swap file</b> — rebuilt every reboot</div>
+  <div class="pyramid-level" style="width:76%;background:#4d7c0f"><span class="lvl-num">4</span><b>Hard disk</b> — survives reboot</div>
+  <div class="pyramid-level" style="width:88%;background:#0f766e"><span class="lvl-num">5</span><b>Remote logs</b> — survives local destruction</div>
+  <div class="pyramid-level" style="width:100%;background:#1d4ed8"><span class="lvl-num">6</span><b>Archive media</b> — offline, most durable</div>
+</div>
+
 ## Tool Cheat-Sheet (memorise this table — it is tested every single paper)
+
+<div class="icon-grid">
+  <div class="icon-card"><div class="icon-emoji">💾</div><div class="icon-name">FTK Imager</div><div class="icon-use">Image &amp; hash</div></div>
+  <div class="icon-card"><div class="icon-emoji">🗄️</div><div class="icon-name">Autopsy / EnCase</div><div class="icon-use">Disk examination</div></div>
+  <div class="icon-card"><div class="icon-emoji">🧠</div><div class="icon-name">Volatility</div><div class="icon-use">RAM analysis</div></div>
+  <div class="icon-card"><div class="icon-emoji">📡</div><div class="icon-name">Wireshark</div><div class="icon-use">Packet capture</div></div>
+  <div class="icon-card"><div class="icon-emoji">📱</div><div class="icon-name">Cellebrite / AXIOM</div><div class="icon-use">Mobile extraction</div></div>
+  <div class="icon-card"><div class="icon-emoji">🔑</div><div class="icon-name">RegRipper</div><div class="icon-use">Registry parsing</div></div>
+  <div class="icon-card"><div class="icon-emoji">🚨</div><div class="icon-name">Snort / IDS</div><div class="icon-use">Signature alerts</div></div>
+  <div class="icon-card"><div class="icon-emoji">🔍</div><div class="icon-name">Hex editor</div><div class="icon-use">File signatures</div></div>
+  <div class="icon-card"><div class="icon-emoji">🖼️</div><div class="icon-name">StegExpose</div><div class="icon-use">Steganalysis</div></div>
+  <div class="icon-card"><div class="icon-emoji">🚫</div><div class="icon-name">Nmap</div><div class="icon-use">Trap — recon only</div></div>
+  <div class="icon-card"><div class="icon-emoji">🚫</div><div class="icon-name">Cain &amp; Abel</div><div class="icon-use">Trap — password crack</div></div>
+</div>
 
 | Tool | What it's actually for | Common wrong-answer trap |
 |---|---|---|
@@ -67,8 +123,26 @@ If you only have 1 hour, know these cold:
 
 ## Steganography vs. Digital Watermarking (always compared together)
 
-- **Steganography**: goal is **secrecy** — hide that a message exists at all. Doesn't need to survive editing/compression.
-- **Watermarking**: goal is **ownership/authentication** — the mark can be known to exist; it must be **robust** (survive compression, cropping, resaving) to still prove ownership later.
+<div class="compare-grid">
+  <div class="compare-card">
+    <div class="compare-title">🙈 Steganography</div>
+    <ul>
+      <li><b>Goal:</b> secrecy — hide that a message exists at all</li>
+      <li>Must be <b>imperceptible</b>, not necessarily tough</li>
+      <li>Doesn't need to survive editing/compression</li>
+      <li>Broken once anyone <i>suspects</i> it's there</li>
+    </ul>
+  </div>
+  <div class="compare-card alt">
+    <div class="compare-title">🏷️ Digital Watermarking</div>
+    <ul>
+      <li><b>Goal:</b> ownership / authentication — can be known to exist</li>
+      <li>Must be <b>robust</b>, surviving compression/cropping/resaving</li>
+      <li>Needs to still prove ownership after the file is reused</li>
+      <li>Visible or invisible — either way, built to survive</li>
+    </ul>
+  </div>
+</div>
 
 ## How to Study From Here (recommended order)
 

@@ -3,17 +3,17 @@
    flashcards (from "Quick Definitions"), exam question bank, progress tracking (localStorage). */
 
 const CHAPTERS = [
-  { id: "ch01",    file: "notes/ch01.md",    title: "Chapter 1: Understanding Digital Forensics" },
-  { id: "ch02-0",  file: "notes/ch02-0.md",  title: "Chapter 2A: First Responder SOP" },
-  { id: "ch02-1",  file: "notes/ch02-1.md",  title: "Chapter 2B: Investigation Methodology" },
-  { id: "ch02-2",  file: "notes/ch02-2.md",  title: "Chapter 2C: Digital Evidence" },
-  { id: "ch02-34", file: "notes/ch02-34.md", title: "Chapter 2D: Policies, Ethics & Tools" },
-  { id: "ch03",    file: "notes/ch03.md",    title: "Chapter 3: Data Acquisition" },
-  { id: "ch04",    file: "notes/ch04.md",    title: "Chapter 4: OS & Multimedia Forensics" },
-  { id: "ch05",    file: "notes/ch05.md",    title: "Chapter 5: Network Forensics" },
-  { id: "ch06",    file: "notes/ch06.md",    title: "Chapter 6: Email & Social Media Forensics" },
-  { id: "ch07",    file: "notes/ch07.md",    title: "Chapter 7: Various Internet Forensics" },
-  { id: "ch08",    file: "notes/ch08.md",    title: "Chapter 8: Report Writing & Expert Witness" },
+  { id: "ch01",    file: "notes/ch01.md",    title: "Chapter 1: Understanding Digital Forensics", icon: "🔍" },
+  { id: "ch02-0",  file: "notes/ch02-0.md",  title: "Chapter 2A: First Responder SOP", icon: "🚑" },
+  { id: "ch02-1",  file: "notes/ch02-1.md",  title: "Chapter 2B: Investigation Methodology", icon: "🧩" },
+  { id: "ch02-2",  file: "notes/ch02-2.md",  title: "Chapter 2C: Digital Evidence", icon: "🗂️" },
+  { id: "ch02-34", file: "notes/ch02-34.md", title: "Chapter 2D: Policies, Ethics & Tools", icon: "⚖️" },
+  { id: "ch03",    file: "notes/ch03.md",    title: "Chapter 3: Data Acquisition", icon: "💾" },
+  { id: "ch04",    file: "notes/ch04.md",    title: "Chapter 4: OS & Multimedia Forensics", icon: "🖥️" },
+  { id: "ch05",    file: "notes/ch05.md",    title: "Chapter 5: Network Forensics", icon: "📡" },
+  { id: "ch06",    file: "notes/ch06.md",    title: "Chapter 6: Email & Social Media Forensics", icon: "📧" },
+  { id: "ch07",    file: "notes/ch07.md",    title: "Chapter 7: Various Internet Forensics", icon: "🌐" },
+  { id: "ch08",    file: "notes/ch08.md",    title: "Chapter 8: Report Writing & Expert Witness", icon: "📝" },
 ];
 
 const EXTRA_PAGES = [
@@ -171,7 +171,7 @@ function renderSidebar(){
     const li = document.createElement("li");
     li.className = "nav-item" + (state.progress[c.id] ? " done" : "");
     li.dataset.id = c.id;
-    li.innerHTML = `<a href="#/chapter/${c.id}"><span class="chk">${state.progress[c.id] ? "✓" : ""}</span><span>${idx+1}. ${c.title.replace(/^Chapter\s*\d+[A-Z]?:\s*/,"")}</span></a>`;
+    li.innerHTML = `<a href="#/chapter/${c.id}"><span class="chk">${state.progress[c.id] ? "✓" : ""}</span><span>${c.icon} ${idx+1}. ${c.title.replace(/^Chapter\s*\d+[A-Z]?:\s*/,"")}</span></a>`;
     list.appendChild(li);
   });
 
@@ -238,7 +238,7 @@ function renderHome(){
     <div class="home-grid">
       ${CHAPTERS.map((c,idx) => `
         <div class="home-card" data-id="${c.id}">
-          <div class="num">Chapter ${idx+1}${state.progress[c.id] ? " · reviewed" : ""}</div>
+          <div class="num">${c.icon} Chapter ${idx+1}${state.progress[c.id] ? " · reviewed" : ""}</div>
           <h3>${c.title.replace(/^Chapter\s*\d+[A-Z]?:\s*/,"")}</h3>
         </div>`).join("")}
     </div>
