@@ -7,53 +7,55 @@ CCSB5223 Computer Forensics · Final Examination · December 2025 · 100 marks �
 ## Section A: Multiple Choice (15 × 2 marks = 30 marks)
 
 **1. Which step in the digital forensics process ensures that evidence remains unaltered throughout the investigation?**
-**Answer: A — Preservation.** Preservation is the phase dedicated to keeping evidence in its original state once it has been identified, through physical/digital safeguarding (write blockers, secure storage, hashing).
+**Answer: A — Preservation.** Preservation is the phase dedicated to keeping evidence in its original state once it has been identified, through physical/digital safeguarding (write blockers, secure storage, hashing). <a class="ch-link ch-link--mini" href="#/chapter/ch02-1" title="Chapter 3: Investigation Methodology">📖 Ch 3</a>
 
 **2. Before collecting evidence from a suspect's device, what must a digital investigator confirm?**
-**Answer: B — Legal authorisation or warrant is obtained.** Without lawful authority, any evidence collected risks being ruled inadmissible regardless of its technical quality.
+**Answer: B — Legal authorisation or warrant is obtained.** Without lawful authority, any evidence collected risks being ruled inadmissible regardless of its technical quality. <a class="ch-link ch-link--mini" href="#/chapter/ch02-1" title="Chapter 3: Investigation Methodology">📖 Ch 3</a>
 
 **3. Why is documentation essential during a digital forensics investigation?**
-**Answer: B — It supports evidence admissibility in court.** Documentation (chain of custody, procedures followed, tools used) is what allows a court to trust that evidence wasn't tampered with.
+**Answer: B — It supports evidence admissibility in court.** Documentation (chain of custody, procedures followed, tools used) is what allows a court to trust that evidence wasn't tampered with. <a class="ch-link ch-link--mini" href="#/chapter/ch02-1" title="Chapter 3: Investigation Methodology">📖 Ch 3</a>
 
 **4. Which of the following actions would violate standard forensic procedure?**
-**Answer: B — Performing analysis directly on the original evidence media.** Analysis must always be done on a verified forensic copy; the original is preserved untouched. (A, C, D are all correct practice.)
+**Answer: B — Performing analysis directly on the original evidence media.** Analysis must always be done on a verified forensic copy; the original is preserved untouched. (A, C, D are all correct practice.) <a class="ch-link ch-link--mini" href="#/chapter/ch03" title="Chapter 6: Data Acquisition">📖 Ch 6</a>
 
 **5. Which forensic tool is MOST suitable for recovering deleted files from a hard drive?**
-**Answer: B — Autopsy.** It's a disk/file-system examination platform (built on The Sleuth Kit) designed for recovering deleted files and file-system artefacts. Cain & Abel (password cracking) and Nmap (network scanning) are unrelated to disk recovery.
+**Answer: B — Autopsy.** It's a disk/file-system examination platform (built on The Sleuth Kit) designed for recovering deleted files and file-system artefacts. Cain & Abel (password cracking) and Nmap (network scanning) are unrelated to disk recovery. <a class="ch-link ch-link--mini" href="#/chapter/ch02-34" title="Chapter 5: Policies, Ethics & Tools">📖 Ch 5</a>
 
 **6. In mobile device forensics, what is the primary reason to place the device in airplane mode?**
-**Answer: C — To prevent remote wiping or data alteration.** Isolating the device from cellular/Wi-Fi stops a remote-wipe command or sync from altering evidence.
+**Answer: C — To prevent remote wiping or data alteration.** Isolating the device from cellular/Wi-Fi stops a remote-wipe command or sync from altering evidence. <a class="ch-link ch-link--mini" href="#/chapter/ch02-2" title="Chapter 4: Digital Evidence">📖 Ch 4</a>
 
 **7. During memory analysis, which tool allows investigators to extract running processes from a RAM image?**
-**Answer: B — Volatility.** Purpose-built memory-forensics framework for parsing process lists, network state, and more from a RAM dump.
+**Answer: B — Volatility.** Purpose-built memory-forensics framework for parsing process lists, network state, and more from a RAM dump. <a class="ch-link ch-link--mini" href="#/chapter/ch04" title="Chapter 7: OS & Multimedia Forensics">📖 Ch 7</a>
 
 **8. You are tasked with verifying the integrity of an evidence image file. Which tool and method should you use?**
-**Answer: B — Hash verification using MD5/SHA1 in FTK Imager.** Matching hash values before/after imaging proves the copy is identical to the original.
+**Answer: B — Hash verification using MD5/SHA1 in FTK Imager.** Matching hash values before/after imaging proves the copy is identical to the original. <a class="ch-link ch-link--mini" href="#/chapter/ch03" title="Chapter 6: Data Acquisition">📖 Ch 6</a>
 
 **9. Which network analysis tool can capture and inspect packets for signs of suspicious activity?**
-**Answer: A — Wireshark.** Purpose-built packet capture/inspection tool.
+**Answer: A — Wireshark.** Purpose-built packet capture/inspection tool. <a class="ch-link ch-link--mini" href="#/chapter/ch05" title="Chapter 8: Network Forensics">📖 Ch 8</a>
 
 **10. When examining a USB drive, which tool provides file system metadata such as creation and modification times?**
-**Answer: C — Autopsy.** Disk/file-system examiner that reads file-system metadata directly.
+**Answer: C — Autopsy.** Disk/file-system examiner that reads file-system metadata directly. <a class="ch-link ch-link--mini" href="#/chapter/ch02-34" title="Chapter 5: Policies, Ethics & Tools">📖 Ch 5</a>
 
 **11. When presenting digital evidence in court, which of the following is MOST important?**
-**Answer: B — Ensuring the evidence chain of custody is properly maintained.** Without an intact chain of custody, evidence can be challenged and excluded no matter how good the technical analysis is.
+**Answer: B — Ensuring the evidence chain of custody is properly maintained.** Without an intact chain of custody, evidence can be challenged and excluded no matter how good the technical analysis is. <a class="ch-link ch-link--mini" href="#/chapter/ch02-1" title="Chapter 3: Investigation Methodology">📖 Ch 3</a>
 
 **12. A forensic examiner discovers personal files unrelated to the case during analysis. What is the ethical action?**
-**Answer: C — Exclude and document their discovery without exposing private content.** You don't report irrelevant private material in detail, but you must still note that it was encountered — never delete it or share it.
+**Answer: C — Exclude and document their discovery without exposing private content.** You don't report irrelevant private material in detail, but you must still note that it was encountered — never delete it or share it. <a class="ch-link ch-link--mini" href="#/chapter/ch02-34" title="Chapter 5: Policies, Ethics & Tools">📖 Ch 5</a>
 
 **13. Which of the following BEST describes forensic readiness in an organisation?**
-**Answer: A — Preparing systems to detect and collect digital evidence legally and efficiently.** Forensic readiness is about being *prepared before an incident happens*, not about storage capacity or antivirus alone.
+**Answer: A — Preparing systems to detect and collect digital evidence legally and efficiently.** Forensic readiness is about being *prepared before an incident happens*, not about storage capacity or antivirus alone. <a class="ch-link ch-link--mini" href="#/chapter/ch02-1" title="Chapter 3: Investigation Methodology">📖 Ch 3</a>
 
 **14. During network monitoring, you detect suspicious traffic from an employee's workstation. What should be your first step?**
-**Answer: B — Capture relevant logs and escalate through proper investigation channels.** Preserve evidence first and follow proper process — never publicly accuse, mass-disconnect, or announce on social media.
+**Answer: B — Capture relevant logs and escalate through proper investigation channels.** Preserve evidence first and follow proper process — never publicly accuse, mass-disconnect, or announce on social media. <a class="ch-link ch-link--mini" href="#/chapter/ch05" title="Chapter 8: Network Forensics">📖 Ch 8</a>
 
 **15. Which principle ensures that forensic evidence is collected and handled without altering its original state?**
-**Answer: B — Integrity principle.** This is the *principle* (the "why"); chain of custody (A) is the *documentation trail* that proves integrity was maintained — the question asks specifically about the principle itself, so don't confuse the two in your own answers.
+**Answer: B — Integrity principle.** This is the *principle* (the "why"); chain of custody (A) is the *documentation trail* that proves integrity was maintained — the question asks specifically about the principle itself, so don't confuse the two in your own answers. <a class="ch-link ch-link--mini" href="#/chapter/ch02-1" title="Chapter 3: Investigation Methodology">📖 Ch 3</a>
 
 ## Section B: Structured Questions (50 marks)
 
 ### Question 1 — Mobile Device Forensics (10 marks)
+
+<div class="ch-link-row"><a class="ch-link" href="#/chapter/ch07">📖 Related: Ch 10 — Various Internet Forensics</a></div>
 
 **(a) Explain THREE (3) types of data crucial to collect on a mobile device. [6 marks — 2 marks each]**
 1. **Communication records** (call logs, SMS/MMS, messaging-app chats such as WhatsApp/Telegram) — reconstructs who the suspect communicated with and when.
@@ -68,6 +70,8 @@ Modern devices (Android File-Based Encryption, iOS Data Protection) bind the dec
 
 ### Question 2 — Windows Memory/Volatile Data (10 marks)
 
+<div class="ch-link-row"><a class="ch-link" href="#/chapter/ch04">📖 Related: Ch 7 — OS & Multimedia Forensics</a></div>
+
 **(a) Explain THREE (3) key types of volatile data to collect in a live Windows investigation. [6 marks — 2 marks each]**
 1. **Running processes & loaded modules/DLLs** — reveals active (including hidden/injected) programs at the time of seizure, e.g. malware still executing in memory.
 2. **Network connections** (established connections, open ports, ARP/DNS cache) — reveals active communication with a command-and-control server or an ongoing data-exfiltration channel.
@@ -77,6 +81,8 @@ Modern devices (Android File-Based Encryption, iOS Data Protection) bind the dec
 **Volatility** — it is an open-source, plugin-based memory-forensics framework built specifically to parse raw RAM images across Windows versions: `pslist`/`pstree` for process trees, `netscan` for network connections, `malfind` for injected/hidden code, and registry-from-memory parsing. It is free, extensively documented, widely used/accepted in court, and actively maintained by the community — making results both reproducible and defensible.
 
 ### Question 3 — Steganography vs. Digital Watermarking (10 marks)
+
+<div class="ch-link-row"><a class="ch-link" href="#/chapter/ch04">📖 Related: Ch 7 — OS & Multimedia Forensics</a></div>
 
 **(a) Discuss TWO (2) differences. [4 marks — 2 marks each]**
 1. **Purpose**: Steganography exists to **conceal the existence** of a message entirely (covert communication); watermarking exists to **prove ownership/authenticity** and doesn't need to be secret — its presence can be publicly known.
@@ -92,6 +98,8 @@ Modern devices (Android File-Based Encryption, iOS Data Protection) bind the dec
 
 ### Question 4 — Evidence Presentation / Report Quality (10 marks)
 
+<div class="ch-link-row"><a class="ch-link" href="#/chapter/ch08">📖 Related: Ch 11 — Report Writing & Expert Witness</a></div>
+
 **Analyse the effectiveness and discuss FIVE (5) improvements. [10 marks — 2 marks each]**
 
 The report as described is **weak**: it shows raw screenshots of logs and transfer records but never explains *how* each artefact actually supports the stated conclusion — this fails the basic standard that a report must be understandable and persuasive to a non-technical reader (management, judge, jury), not just technically accurate.
@@ -105,6 +113,8 @@ Five improvements:
 
 ### Question 5 — Quality Assurance in Computer Forensics (10 marks)
 
+<div class="ch-link-row"><a class="ch-link" href="#/chapter/ch02-1">📖 Related: Ch 3 — Investigation Methodology</a></div>
+
 **Explain FOUR (4) reasons why QA is important. [10 marks — 2.5 marks each]**
 1. **Accuracy and reliability** — QA processes (validated tools, documented procedures, peer checks) reduce the risk of technical errors that could lead to a wrong conclusion or even a wrongful conviction.
 2. **Evidence admissibility** — courts expect evidence to come from validated, repeatable, documented processes (similar to standards like Daubert); poor QA can get evidence excluded entirely.
@@ -112,6 +122,8 @@ Five improvements:
 4. **Consistency and reduced bias** — checklists and validated, calibrated tools/hardware prevent procedural mistakes and ensure every case is handled to the same standard, regardless of which examiner works it.
 
 ## Section C: Case Study — Phishing Investigation (20 marks)
+
+<div class="ch-link-row"><a class="ch-link" href="#/chapter/ch06">📖 Related: Ch 9 — Email & Social Media Forensics</a></div>
 
 *Scenario: Amin investigates a suspicious "update your payment information" email sent to a senior executive, impersonating a regular supplier.*
 

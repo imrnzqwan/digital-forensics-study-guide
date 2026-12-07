@@ -7,53 +7,55 @@ CCSB5223 Computer Forensic · Final Examination · May 2026 · 100 marks · 2h30
 ## Section A: Multiple Choice (15 × 2 marks = 30 marks)
 
 **1. PRIMARY reason for a hardware write-blocker during acquisition?**
-**Answer: B — To ensure that no data is accidentally written to the original evidence media.** This is its entire purpose; it doesn't speed up imaging, decrypt BitLocker, or enable antivirus scans.
+**Answer: B — To ensure that no data is accidentally written to the original evidence media.** This is its entire purpose; it doesn't speed up imaging, decrypt BitLocker, or enable antivirus scans. <a class="ch-link ch-link--mini" href="#/chapter/ch03" title="Chapter 6: Data Acquisition">📖 Ch 6</a>
 
 **2. BEST description of "Hashing" in a forensic investigation?**
-**Answer: B — It serves as a unique digital fingerprint to verify evidence integrity.** Not compression, not encryption, not filename-hiding.
+**Answer: B — It serves as a unique digital fingerprint to verify evidence integrity.** Not compression, not encryption, not filename-hiding. <a class="ch-link ch-link--mini" href="#/chapter/ch02-1" title="Chapter 3: Investigation Methodology">📖 Ch 3</a>
 
 **3. Suspect's laptop is logged into a hidden encrypted volume. Following Order of Volatility, MOST appropriate next step?**
-**Answer: B — Perform a live memory (RAM) capture to secure encryption keys and active connections.** Pulling the plug or shutting down loses the decryption key held only in RAM — once lost, the encrypted volume may become permanently inaccessible. RAM must be captured *before* anything else here.
+**Answer: B — Perform a live memory (RAM) capture to secure encryption keys and active connections.** Pulling the plug or shutting down loses the decryption key held only in RAM — once lost, the encrypted volume may become permanently inaccessible. RAM must be captured *before* anything else here. <a class="ch-link ch-link--mini" href="#/chapter/ch03" title="Chapter 6: Data Acquisition">📖 Ch 6</a>
 
 **4. Isolating an unlocked mobile phone found at a scene — BEST action?**
-**Answer: B — Place it in a Faraday bag or enable Airplane Mode to prevent remote wiping.** Never power it off (loses volatile state, may trigger lock screen on reboot), never connect it to any network, never factory reset.
+**Answer: B — Place it in a Faraday bag or enable Airplane Mode to prevent remote wiping.** Never power it off (loses volatile state, may trigger lock screen on reboot), never connect it to any network, never factory reset. <a class="ch-link ch-link--mini" href="#/chapter/ch02-2" title="Chapter 4: Digital Evidence">📖 Ch 4</a>
 
 **5. Reconstructing a sequence of web-browsing activity from network packet captures — which tool?**
-**Answer: C — Wireshark.** It's the only option among the four built to inspect network packet captures directly.
+**Answer: C — Wireshark.** It's the only option among the four built to inspect network packet captures directly. <a class="ch-link ch-link--mini" href="#/chapter/ch05" title="Chapter 8: Network Forensics">📖 Ch 8</a>
 
 **6. A report relies solely on "File Extension Analysis" to identify illegal content — MAJOR flaw?**
-**Answer: B — It can be easily bypassed if a suspect renames an executable (.exe) to a document (.doc).** Extensions are just filenames; the actual file type is confirmed by checking the file's real signature/magic bytes, not its extension.
+**Answer: B — It can be easily bypassed if a suspect renames an executable (.exe) to a document (.doc).** Extensions are just filenames; the actual file type is confirmed by checking the file's real signature/magic bytes, not its extension. <a class="ch-link ch-link--mini" href="#/chapter/ch04" title="Chapter 7: OS & Multimedia Forensics">📖 Ch 7</a>
 
 **7. A file matches a known "child abuse" hash, but the user claims malware planted it. How should a lead investigator evaluate this claim?**
-**Answer: B — Cross-reference registry artefacts, prefetch files, and web history to establish user intent.** You neither dismiss a serious claim outright nor accept a hash match as automatically proving intent — you corroborate (or disprove) it with independent artefacts.
+**Answer: B — Cross-reference registry artefacts, prefetch files, and web history to establish user intent.** You neither dismiss a serious claim outright nor accept a hash match as automatically proving intent — you corroborate (or disprove) it with independent artefacts. <a class="ch-link ch-link--mini" href="#/chapter/ch04" title="Chapter 7: OS & Multimedia Forensics">📖 Ch 7</a>
 
 **8. When is Logical Acquisition the ONLY feasible method?**
-**Answer: B — When extracting data from a live, encrypted cloud service API.** You cannot physically bit-image a remote cloud API — you can only pull the data the service's API/interface exposes to you, which is exactly what logical acquisition is.
+**Answer: B — When extracting data from a live, encrypted cloud service API.** You cannot physically bit-image a remote cloud API — you can only pull the data the service's API/interface exposes to you, which is exactly what logical acquisition is. <a class="ch-link ch-link--mini" href="#/chapter/ch03" title="Chapter 6: Data Acquisition">📖 Ch 6</a>
 
 **9. Prefetch shows `7zip.exe` run 5 minutes before seizure + large outbound transfer in network logs at the same time. MOST likely conclusion?**
-**Answer: B — An employee was likely compressing and exfiltrating data.** The two independent artefacts (execution evidence + network evidence) corroborate each other.
+**Answer: B — An employee was likely compressing and exfiltrating data.** The two independent artefacts (execution evidence + network evidence) corroborate each other. <a class="ch-link ch-link--mini" href="#/chapter/ch04" title="Chapter 7: OS & Multimedia Forensics">📖 Ch 7</a>
 
 **10. `USBSTOR` registry key shows entries for three different USB drives, but only one is present at the scene. What does this indicate?**
-**Answer: B — Two additional unauthorized USB devices were previously connected to this PC.** `USBSTOR` records every device ever connected, regardless of whether it's currently plugged in.
+**Answer: B — Two additional unauthorized USB devices were previously connected to this PC.** `USBSTOR` records every device ever connected, regardless of whether it's currently plugged in. <a class="ch-link ch-link--mini" href="#/chapter/ch04" title="Chapter 7: OS & Multimedia Forensics">📖 Ch 7</a>
 
 **11. Phishing case: `X-Originating-IP` shows Russia, but `From` claims "Internal IT Support." Effect on your analysis?**
-**Answer: B — It is a strong indicator of email spoofing and an external attack.** A claimed-internal sender should never originate from an external, geographically implausible IP.
+**Answer: B — It is a strong indicator of email spoofing and an external attack.** A claimed-internal sender should never originate from an external, geographically implausible IP. <a class="ch-link ch-link--mini" href="#/chapter/ch06" title="Chapter 9: Email & Social Media Forensics">📖 Ch 9</a>
 
 **12. Hex editor shows a `.pdf` file whose first four bytes are `FF D8 FF E0`. What does this tell you?**
-**Answer: B — The file is a JPEG image that has been intentionally misnamed.** `FF D8 FF E0` is the real JPEG/JFIF file signature — the extension is a lie; the content is a JPEG.
+**Answer: B — The file is a JPEG image that has been intentionally misnamed.** `FF D8 FF E0` is the real JPEG/JFIF file signature — the extension is a lie; the content is a JPEG. <a class="ch-link ch-link--mini" href="#/chapter/ch04" title="Chapter 7: OS & Multimedia Forensics">📖 Ch 7</a>
 
 **13. A chat app's database is encrypted but its "Key" file is missing from local storage. MOST likely explanation?**
-**Answer: B — The app uses a cloud-based key or a key stored in the device's Secure Enclave.** Many modern messaging apps don't keep the decryption key as a plain local file at all — it's escrowed in secure hardware or the vendor's cloud, which is why it "appears missing" locally.
+**Answer: B — The app uses a cloud-based key or a key stored in the device's Secure Enclave.** Many modern messaging apps don't keep the decryption key as a plain local file at all — it's escrowed in secure hardware or the vendor's cloud, which is why it "appears missing" locally. <a class="ch-link ch-link--mini" href="#/chapter/ch07" title="Chapter 10: Various Internet Forensics">📖 Ch 10</a>
 
 **14. Email header `Date` field is 2 hours ahead of the server's `Received` timestamp. What does this suggest?**
-**Answer: B — The sender likely manually altered their local system clock to manipulate the timeline.** This is treated as a timeline-manipulation red flag in this course — always flag a `Date`/`Received` mismatch as suspicious rather than assuming an innocent timezone issue.
+**Answer: B — The sender likely manually altered their local system clock to manipulate the timeline.** This is treated as a timeline-manipulation red flag in this course — always flag a `Date`/`Received` mismatch as suspicious rather than assuming an innocent timezone issue. <a class="ch-link ch-link--mini" href="#/chapter/ch06" title="Chapter 9: Email & Social Media Forensics">📖 Ch 9</a>
 
 **15. Designing a Forensic Readiness Plan for a firm handling sensitive source code — which "Creation" step is most vital for prosecuting a future insider threat?**
-**Answer: B — Implementing a centralized, write-only logging server for all endpoint activities.** Centralised, tamper-resistant (write-only) logs are what actually produce usable, trustworthy evidence later — an expensive workstation, an NDA, or standard antivirus don't, by themselves, create forensic evidence.
+**Answer: B — Implementing a centralized, write-only logging server for all endpoint activities.** Centralised, tamper-resistant (write-only) logs are what actually produce usable, trustworthy evidence later — an expensive workstation, an NDA, or standard antivirus don't, by themselves, create forensic evidence. <a class="ch-link ch-link--mini" href="#/chapter/ch02-1" title="Chapter 3: Investigation Methodology">📖 Ch 3</a>
 
 ## Section B: Subjective Questions (50 marks)
 
 ### Question 1 — Windows + Linux Dual-Boot Data Theft (10 marks)
+
+<div class="ch-link-row"><a class="ch-link" href="#/chapter/ch04">📖 Related: Ch 7 — OS & Multimedia Forensics</a></div>
 
 *Scenario: deleted financial docs on Windows partition, USB device connected, unusual Linux login activity, archived files present.*
 
@@ -73,6 +75,8 @@ CCSB5223 Computer Forensic · Final Examination · May 2026 · 100 marks · 2h30
 
 ### Question 2 — Network Forensics for a Suspected Data Breach (10 marks)
 
+<div class="ch-link-row"><a class="ch-link" href="#/chapter/ch05">📖 Related: Ch 8 — Network Forensics</a></div>
+
 **Explain FIVE (5) methods to analyse the network activity. [10 marks — 2 marks each]**
 1. **Packet capture and deep inspection** (Wireshark/tcpdump) — examine protocol headers and payloads for signs of exfiltration: unusual protocols/ports, abnormally large transfers, encrypted tunnels to unfamiliar hosts.
 2. **Flow/traffic analysis** (NetFlow/sFlow) — analyse connection metadata (volume, duration, destination) to spot abnormal patterns even without full payload capture.
@@ -81,6 +85,8 @@ CCSB5223 Computer Forensic · Final Examination · May 2026 · 100 marks · 2h30
 5. **Timeline correlation with host-based evidence** — cross-reference the network timestamps against endpoint logs (process execution, prefetch, logons) to build one coherent reconstruction, and geolocate/threat-intel the external destination IP to help attribute the breach.
 
 ### Question 3 — Phishing + Social Media Attacker Identification (10 marks)
+
+<div class="ch-link-row"><a class="ch-link" href="#/chapter/ch06">📖 Related: Ch 9 — Email & Social Media Forensics</a></div>
 
 **Explain FIVE (5) approaches to examine the phishing email and social media activity. [10 marks — 2 marks each]**
 1. **Email header analysis** — trace the real originating IP and relay path, check SPF/DKIM/DMARC results to confirm spoofing.
@@ -91,6 +97,8 @@ CCSB5223 Computer Forensic · Final Examination · May 2026 · 100 marks · 2h30
 
 ### Question 4 — Mobile-to-Cloud Data Upload (10 marks)
 
+<div class="ch-link-row"><a class="ch-link" href="#/chapter/ch07">📖 Related: Ch 10 — Various Internet Forensics</a></div>
+
 **(a) How can investigators collect mobile device evidence to determine if confidential data was accessed/transferred? [5 marks]**
 Isolate the device first (Airplane Mode/Faraday bag) to preserve its state, then perform logical/physical extraction with a tool such as Cellebrite UFED, Magnet AXIOM, or Oxygen Forensic Detective. Extract: the installed cloud-storage app's local cache/database, authentication tokens and app logs, browser history/cookies showing access to the cloud site, Wi-Fi association logs tying the device to the corporate network at the relevant times, and any locally cached thumbnails/copies of the uploaded files as corroborating evidence.
 
@@ -98,6 +106,8 @@ Isolate the device first (Airplane Mode/Faraday bag) to preserve its state, then
 Request the cloud provider's server-side logs (via subpoena/legal process where the provider is overseas), which show login IPs, timestamps, and device identifiers for every session. Review the account's file upload/share/sync activity log for exact filenames and times. Check the account's authorised-app/API-token list for any unusual third-party access. Finally, cross-reference the device identifiers and timestamps in the cloud account's logs against the mobile device's own extracted session data and the company's network access logs, to confirm the *same* device performed the upload during the suspected window.
 
 ### Question 5 — JPEG Hex Analysis (10 marks)
+
+<div class="ch-link-row"><a class="ch-link" href="#/chapter/ch04">📖 Related: Ch 7 — OS & Multimedia Forensics</a></div>
 
 *Figure 1 hex dump: `AA BB CC DD 00 10 4A 46 49 46 00 01 01 01 00 60 ... FF DB 00 43 ...`*
 
@@ -142,6 +152,8 @@ A standard JPEG carries structural markers at predictable positions (e.g. the `J
 The surviving `JFIF` string confirms this file was originally created as a standard **JPEG File Interchange Format** image, with its usual internal structure (APP0 metadata, quantization tables, Huffman tables, scan data) intact beyond the first few bytes. Because only the leading 4 bytes were altered (replacing the real `FF D8 FF E0` signature with `AA BB CC DD`) while the rest of the structure appears standard, an examiner can conclude the file is very likely **recoverable**: using a hex editor, manually restore the correct SOI+APP0 bytes at the start of the file, then attempt to open it in an image viewer or run it through forensic file-carving tools (e.g. Autopsy/Scalpel/PhotoRec, which search for valid JPEG headers and reconstruct images from them) to confirm the rest of the structure parses correctly — successfully rendering the image is itself validation that the reconstruction worked and that this was a deliberate header-based concealment technique, not file corruption.
 
 ## Section C: Case Study — CyberTech Solutions / Mr. Daniel (20 marks)
+
+<div class="ch-link-row"><a class="ch-link" href="#/chapter/ch02-1">📖 Related: Ch 3 — Investigation Methodology</a></div>
 
 *Scenario: confidential source code leaked online two weeks before launch; Mr. Daniel (system engineer) is a suspect, with evidence spread across his Windows workstation, mobile device, network logs, and email.*
 
