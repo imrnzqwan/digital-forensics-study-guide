@@ -238,7 +238,7 @@ a{color:var(--accent)}
 .chapter-card p{line-height:1.65;color:var(--text);font-size:14.5px}
 .chapter-card ul,.chapter-card ol{line-height:1.65;font-size:14.5px;padding-left:22px}
 .chapter-card li{margin-bottom:5px}
-.chapter-card strong{color:var(--text)}
+.chapter-card strong{color:var(--accent)}
 .chapter-card table{
   width:100%;
   border-collapse:collapse;
@@ -376,7 +376,7 @@ a{color:var(--accent)}
   text-align:center;
 }
 .flow-step .flow-icon{font-size:22px;line-height:1}
-.flow-step .flow-label{font-size:11.5px;font-weight:700;color:var(--text)}
+.flow-step .flow-label{font-size:11.5px;font-weight:700;color:var(--accent)}
 .flow-step .flow-sub{font-size:10px;color:var(--text-dim)}
 .flow-arrow{font-size:18px;color:var(--accent);font-weight:700;padding:0 2px}
 .flow-arrow.v-only{display:none}
@@ -411,6 +411,7 @@ a{color:var(--accent)}
 .compare-title{font-weight:700;font-size:14.5px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
 .compare-card ul{margin:0;padding-left:18px;font-size:13px}
 .compare-card li{margin-bottom:4px}
+.compare-card b{color:var(--accent)}
 
 /* Icon grid: tool cheat-sheet style quick-scan cards */
 .icon-grid{
@@ -422,7 +423,7 @@ a{color:var(--accent)}
   padding:12px 8px;text-align:center;
 }
 .icon-card .icon-emoji{font-size:26px;line-height:1;margin-bottom:6px}
-.icon-card .icon-name{font-weight:700;font-size:12px;color:var(--text)}
+.icon-card .icon-name{font-weight:700;font-size:12px;color:var(--accent)}
 .icon-card .icon-use{font-size:10.5px;color:var(--text-dim);margin-top:2px}
 
 /* Timeline: chronological event sequence */
@@ -437,7 +438,7 @@ a{color:var(--accent)}
   background:var(--accent);color:#fff;font-size:11px;font-weight:700;
   display:flex;align-items:center;justify-content:center;
 }
-.timeline-content b{color:var(--text);font-size:13.5px}
+.timeline-content b{color:var(--accent);font-size:13.5px}
 .timeline-content .tl-sub{font-size:12px;color:var(--text-dim);display:block;margin-top:1px}
 
 /* Annotated block: code/data lines with a flag/callout beside each */
