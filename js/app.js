@@ -21,6 +21,9 @@ const EXTRA_PAGES = [
   { id: "answer-templates", file: "notes/answer-templates.md", title: "Answer Templates — Quick Reference", icon: "🧷" },
   { id: "pastpaper-sem1", file: "notes/pastpaper-sem1.md", title: "Past Paper — Sem 1 2025/26 (Answered)", icon: "📄" },
   { id: "pastpaper-sem2", file: "notes/pastpaper-sem2.md", title: "Past Paper — Sem 2 2025/26 (Answered)", icon: "📄" },
+  { id: "pastpaper-sem1-2425", file: "notes/pastpaper-sem1-2425.md", title: "Past Paper — Sem 1 2024/25 (Answered)", icon: "📄" },
+  { id: "pastpaper-sem2-2324", file: "notes/pastpaper-sem2-2324.md", title: "Past Paper — Sem 2 2023/24 (Answered)", icon: "📄" },
+  { id: "pastpaper-sem1-2324", file: "notes/pastpaper-sem1-2324.md", title: "Past Paper — Sem 1 2023/24 (Answered)", icon: "📄" },
 ];
 
 const ALL_PAGES = CHAPTERS.concat(EXTRA_PAGES);
@@ -288,12 +291,12 @@ function renderHome(){
   $("#content").innerHTML = `
     <div class="home-hero">
       <h1>CCSB5223 — Digital Forensics Final Exam Study Guide</h1>
-      <p>Condensed, exam-focused notes built from all 11 lecture decks (Chapters 1–8), plus a Crash Course and fully-answered Sem 1 &amp; Sem 2 (2025/26) past papers. Each chapter page highlights definitions, processes, and an <strong>Exam-Focus Summary</strong>. Use Flashcards to drill definitions and the Exam Bank to self-test.</p>
+      <p>Condensed, exam-focused notes built from all 11 lecture decks (Chapters 1–8), plus a Crash Course and five fully-answered past papers spanning 2023/24–2025/26. Each chapter page highlights definitions, processes, and an <strong>Exam-Focus Summary</strong>. Use Flashcards to drill definitions and the Exam Bank to self-test.</p>
       <div class="home-stats">
         <div><b>${total}</b>chapter sections</div>
         <div><b>${totalDefs}+</b>key definitions</div>
         <div><b>${totalQ}+</b>practice questions</div>
-        <div><b>2</b>past papers answered</div>
+        <div><b>5</b>past papers answered</div>
       </div>
     </div>
     <div class="home-grid" style="margin-bottom:22px;">
