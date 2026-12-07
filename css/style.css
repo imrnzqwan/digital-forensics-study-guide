@@ -481,6 +481,39 @@ a{color:var(--accent)}
 .weight-legend span{display:inline-flex;align-items:center;gap:5px}
 .weight-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
 
+/* Quick Definitions: click-a-term accordion (collapsed by default, less wall-of-text) */
+.qd-toolbar{display:flex;justify-content:flex-end;margin:-4px 0 8px}
+.qd-toolbar button{
+  background:none;border:1px solid var(--border);color:var(--accent);
+  font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:20px;cursor:pointer;
+}
+.qd-toolbar button:hover{background:var(--accent-dim)}
+.qd-grid{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;list-style:none;padding:0}
+.qd-item{
+  flex:1 1 220px;background:var(--bg-elevated);border:1px solid var(--border);
+  border-radius:8px;padding:0;overflow:hidden;
+}
+.qd-item summary{
+  cursor:pointer;list-style:none;padding:9px 12px;font-weight:700;font-size:13.5px;
+  color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.qd-item summary::-webkit-details-marker{display:none}
+.qd-item summary::after{content:"+";color:var(--accent);font-weight:700;font-size:15px;flex-shrink:0}
+.qd-item[open] summary::after{content:"–"}
+.qd-item[open] summary{border-bottom:1px solid var(--border);color:var(--accent)}
+.qd-item .qd-body{padding:10px 12px;font-size:13px;line-height:1.55;color:var(--text-dim)}
+.qd-grid--full .qd-item{flex-basis:100%}
+.qd-grid--full .qd-item summary{font-size:14px}
+.qd-grid--full .qd-item .qd-body{font-size:13.5px;line-height:1.65}
+
+/* Answer-template tables: highlighted reference boxes */
+.tpl-box{
+  border:1px solid var(--accent);border-radius:8px;padding:14px 18px 4px;margin:14px 0 22px;
+  background:var(--accent-dim);
+}
+.tpl-box table{background:var(--bg-elevated)}
+.tpl-box > h3:first-child, .tpl-box > h4:first-child{margin-top:0 !important}
+
 /* ---------- Loading / empty ---------- */
 .loading{color:var(--text-dim);padding:40px;text-align:center}
 

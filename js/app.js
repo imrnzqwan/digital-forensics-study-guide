@@ -18,6 +18,7 @@ const CHAPTERS = [
 
 const EXTRA_PAGES = [
   { id: "crash-course",   file: "notes/crash-course.md",   title: "Crash Course — Start Here", icon: "⚡" },
+  { id: "answer-templates", file: "notes/answer-templates.md", title: "Answer Templates — Quick Reference", icon: "🧷" },
   { id: "pastpaper-sem1", file: "notes/pastpaper-sem1.md", title: "Past Paper — Sem 1 2025/26 (Answered)", icon: "📄" },
   { id: "pastpaper-sem2", file: "notes/pastpaper-sem2.md", title: "Past Paper — Sem 2 2025/26 (Answered)", icon: "📄" },
 ];
@@ -75,9 +76,73 @@ async function fetchAll(){
   for (const c of ALL_PAGES){
     let htmlOut = marked.parse(state.raw[c.id] || "");
     htmlOut = wrapCallouts(htmlOut);
+    htmlOut = wrapQuickDefs(htmlOut);
+    htmlOut = wrapKeyPoints(htmlOut, "the 12 things that appear in almost every paper");
     state.html[c.id] = htmlOut;
   }
   state.loaded = true;
+}
+
+// Turn "Quick Definitions" bullet lists into click-to-expand term cards (collapsed by default)
+function wrapQuickDefs(html){
+  const div = document.createElement("div");
+  div.innerHTML = html;
+  const headings = Array.from(div.querySelectorAll("h2,h3,h4"))
+    .filter(h => h.textContent.trim().toLowerCase() === "quick definitions");
+  headings.forEach(h => {
+    const ul = h.nextElementSibling;
+    if (!ul || ul.tagName !== "UL") return;
+    const grid = document.createElement("div");
+    grid.className = "qd-grid";
+    Array.from(ul.children).forEach(li => {
+      const strong = li.querySelector("strong");
+      if (!strong){ grid.appendChild(li); return; }
+      const term = strong.innerHTML;
+      let rest = li.innerHTML.replace(strong.outerHTML, "").replace(/^\s*[—-]\s*/, "").trim();
+      const details = document.createElement("details");
+      details.className = "qd-item";
+      details.innerHTML = `<summary>${term}</summary><div class="qd-body">${rest}</div>`;
+      grid.appendChild(details);
+    });
+    const toolbar = document.createElement("div");
+    toolbar.className = "qd-toolbar";
+    toolbar.innerHTML = `<button type="button" data-qd-toggle="open">Expand all</button>`;
+    h.insertAdjacentElement("afterend", grid);
+    h.insertAdjacentElement("afterend", toolbar);
+    ul.remove();
+  });
+  return div.innerHTML;
+}
+
+// Turn a specific numbered "N. **Lead-in**: explanation" list into a full-width click-to-expand accordion
+function wrapKeyPoints(html, headingText){
+  const div = document.createElement("div");
+  div.innerHTML = html;
+  const heading = Array.from(div.querySelectorAll("h2,h3"))
+    .find(h => h.textContent.trim().toLowerCase() === headingText);
+  if (!heading) return div.innerHTML;
+  let ol = heading.nextElementSibling;
+  while (ol && ol.tagName !== "OL" && !/^H[1-3]$/.test(ol.tagName)) ol = ol.nextElementSibling;
+  if (!ol || ol.tagName !== "OL") return div.innerHTML;
+  const grid = document.createElement("div");
+  grid.className = "qd-grid qd-grid--full";
+  Array.from(ol.children).forEach((li, idx) => {
+    const strong = li.querySelector("strong");
+    if (!strong){ grid.appendChild(li); return; }
+    const term = strong.innerHTML;
+    const rest = li.innerHTML.replace(strong.outerHTML, "").replace(/^\s*[:—-]\s*/, "").trim();
+    const details = document.createElement("details");
+    details.className = "qd-item";
+    details.innerHTML = `<summary>${idx+1}. ${term}</summary><div class="qd-body">${rest}</div>`;
+    grid.appendChild(details);
+  });
+  const toolbar = document.createElement("div");
+  toolbar.className = "qd-toolbar";
+  toolbar.innerHTML = `<button type="button" data-qd-toggle="open">Expand all</button>`;
+  ol.insertAdjacentElement("beforebegin", toolbar);
+  ol.insertAdjacentElement("beforebegin", grid);
+  ol.remove();
+  return div.innerHTML;
 }
 
 // Wrap "Exam-Focus Summary" / "Potential Exam Questions" sections in a .callout div
@@ -178,12 +243,15 @@ function renderSidebar(){
   const crashList = $("#crash-list");
   if (crashList){
     crashList.innerHTML = "";
-    const crash = EXTRA_PAGES.find(p => p.id === "crash-course");
-    const li = document.createElement("li");
-    li.className = "nav-item";
-    li.dataset.id = crash.id;
-    li.innerHTML = `<a href="#/chapter/${crash.id}"><span>${crash.icon}</span><span>${crash.title}</span></a>`;
-    crashList.appendChild(li);
+    ["crash-course", "answer-templates"].forEach(id => {
+      const page = EXTRA_PAGES.find(p => p.id === id);
+      if (!page) return;
+      const li = document.createElement("li");
+      li.className = "nav-item";
+      li.dataset.id = page.id;
+      li.innerHTML = `<a href="#/chapter/${page.id}"><span>${page.icon}</span><span>${page.title}</span></a>`;
+      crashList.appendChild(li);
+    });
   }
 
   const paperList = $("#pastpaper-list");
@@ -231,7 +299,7 @@ function renderHome(){
     <div class="home-grid" style="margin-bottom:22px;">
       ${EXTRA_PAGES.map(p => `
         <div class="home-card" data-id="${p.id}" style="border-color:var(--accent);">
-          <div class="num">${p.icon} ${p.id === "crash-course" ? "Haven't started yet?" : "Past Year Paper"}</div>
+          <div class="num">${p.icon} ${p.id === "crash-course" ? "Haven't started yet?" : p.id === "answer-templates" ? "Exam-writing cheat sheet" : "Past Year Paper"}</div>
           <h3>${p.title}</h3>
         </div>`).join("")}
     </div>
@@ -468,6 +536,16 @@ async function init(){
     $("#overlay").classList.add("show");
   });
   $("#overlay").addEventListener("click", closeSidebarMobile);
+
+  $("#content").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-qd-toggle]");
+    if (!btn) return;
+    const grid = btn.closest(".qd-toolbar").nextElementSibling;
+    const willOpen = btn.dataset.qdToggle === "open";
+    grid.querySelectorAll(".qd-item").forEach(d => { d.open = willOpen; });
+    btn.textContent = willOpen ? "Collapse all" : "Expand all";
+    btn.dataset.qdToggle = willOpen ? "close" : "open";
+  });
 }
 
 document.addEventListener("DOMContentLoaded", init);
