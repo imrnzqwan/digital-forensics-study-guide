@@ -525,6 +525,25 @@ a.ch-link.ch-link--mini{padding:1px 8px;font-size:10.5px;margin-left:6px;vertica
 .tpl-box table{background:var(--bg-elevated)}
 .tpl-box > h3:first-child, .tpl-box > h4:first-child{margin-top:0 !important}
 
+/* Exam Rapid Study: jump bar + per-chapter dividers */
+.ers-jumpbar{
+  display:flex;flex-wrap:wrap;gap:6px;margin:0 0 26px;padding:14px;
+  background:var(--code-bg);border-radius:var(--radius);border:1px solid var(--border);
+}
+.ers-jump{
+  background:var(--bg-elevated);border:1px solid var(--border);color:var(--text);
+  font-size:12px;font-weight:600;padding:6px 12px;border-radius:20px;cursor:pointer;
+  white-space:nowrap;transition:border-color .15s,color .15s;
+}
+.ers-jump:hover{border-color:var(--accent);color:var(--accent)}
+.chapter-card h2.ers-chapter-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  flex-wrap:wrap;
+}
+.chapter-card h2.ers-chapter-head--divider{
+  margin-top:40px;padding-top:28px;border-top:2px solid var(--border);
+}
+
 /* ---------- Loading / empty ---------- */
 .loading{color:var(--text-dim);padding:40px;text-align:center}
 

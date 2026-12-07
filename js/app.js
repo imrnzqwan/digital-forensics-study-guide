@@ -19,6 +19,7 @@ const CHAPTERS = [
 const EXTRA_PAGES = [
   { id: "crash-course",   file: "notes/crash-course.md",   title: "Crash Course — Start Here", icon: "⚡" },
   { id: "answer-templates", file: "notes/answer-templates.md", title: "Answer Templates — Quick Reference", icon: "🧷" },
+  { id: "exam-rapid-study", file: null, title: "Exam Rapid Study — All Chapters", icon: "🚀" },
   { id: "pastpaper-sem1", file: "notes/pastpaper-sem1.md", title: "Past Paper — Sem 1 2025/26 (Answered)", icon: "📄" },
   { id: "pastpaper-sem2", file: "notes/pastpaper-sem2.md", title: "Past Paper — Sem 2 2025/26 (Answered)", icon: "📄" },
   { id: "pastpaper-sem1-2425", file: "notes/pastpaper-sem1-2425.md", title: "Past Paper — Sem 1 2024/25 (Answered)", icon: "📄" },
@@ -64,7 +65,8 @@ function toggleTheme(){
 }
 
 async function fetchAll(){
-  const results = await Promise.all(ALL_PAGES.map(async (c) => {
+  const fetchable = ALL_PAGES.filter(c => c.file);
+  const results = await Promise.all(fetchable.map(async (c) => {
     try{
       const res = await fetch(c.file);
       const text = await res.text();
@@ -76,14 +78,43 @@ async function fetchAll(){
   for (const [id, text] of results) state.raw[id] = text;
 
   marked.setOptions({ gfm: true, breaks: false });
-  for (const c of ALL_PAGES){
+  for (const c of fetchable){
     let htmlOut = marked.parse(state.raw[c.id] || "");
     htmlOut = wrapCallouts(htmlOut);
     htmlOut = wrapQuickDefs(htmlOut);
     htmlOut = wrapKeyPoints(htmlOut, "the 12 things that appear in almost every paper");
     state.html[c.id] = htmlOut;
   }
+  state.html["exam-rapid-study"] = buildExamRapidStudy();
   state.loaded = true;
+}
+
+// Combined "Exam-Focus Summary" + "Potential Exam Questions" from every chapter, back to back,
+// built from the already-fetched raw markdown rather than a separately maintained file.
+function buildExamRapidStudy(){
+  const jumpBar = `<div class="ers-jumpbar">${CHAPTERS.map((c,idx) => {
+    const shortLabel = c.title.replace(/^Chapter\s*(\d+[A-Z]?):.*$/, "$1");
+    return `<button type="button" class="ers-jump" data-jump="ers-${c.id}" title="${c.title}">${c.icon} ${shortLabel}</button>`;
+  }).join("")}</div>`;
+
+  const sections = CHAPTERS.map((c, idx) => {
+    const raw = state.raw[c.id] || "";
+    const summaryMd = extractSection(raw, h => /exam[\s-]?focus/i.test(h));
+    const questionsMd = extractSection(raw, h => /potential exam questions/i.test(h));
+    const headClass = idx === 0 ? "ers-chapter-head" : "ers-chapter-head ers-chapter-head--divider";
+    let out = `<h2 class="${headClass}" id="ers-${c.id}"><span>${c.icon} ${c.title}</span> <a class="ch-link ch-link--mini" href="#/chapter/${c.id}">📖 Full notes</a></h2>`;
+    if (summaryMd){
+      out += `<h3>Exam-Focus Summary</h3>${marked.parse(summaryMd)}`;
+    }
+    if (questionsMd){
+      out += `<h3>Potential Exam Questions</h3>${marked.parse(questionsMd)}`;
+    }
+    return out;
+  }).join("\n");
+
+  let html = `<p>Every chapter's <strong>Exam-Focus Summary</strong> and <strong>Potential Exam Questions</strong>, back to back, so you can cram all 11 chapters without clicking through each one individually. Jump straight to a chapter below, or scroll through everything in order.</p>${jumpBar}${sections}`;
+  html = wrapCallouts(html);
+  return html;
 }
 
 // Turn "Quick Definitions" bullet lists into click-to-expand term cards (collapsed by default)
@@ -246,7 +277,7 @@ function renderSidebar(){
   const crashList = $("#crash-list");
   if (crashList){
     crashList.innerHTML = "";
-    ["crash-course", "answer-templates"].forEach(id => {
+    ["crash-course", "answer-templates", "exam-rapid-study"].forEach(id => {
       const page = EXTRA_PAGES.find(p => p.id === id);
       if (!page) return;
       const li = document.createElement("li");
@@ -302,7 +333,7 @@ function renderHome(){
     <div class="home-grid" style="margin-bottom:22px;">
       ${EXTRA_PAGES.map(p => `
         <div class="home-card" data-id="${p.id}" style="border-color:var(--accent);">
-          <div class="num">${p.icon} ${p.id === "crash-course" ? "Haven't started yet?" : p.id === "answer-templates" ? "Exam-writing cheat sheet" : "Past Year Paper"}</div>
+          <div class="num">${p.icon} ${p.id === "crash-course" ? "Haven't started yet?" : p.id === "answer-templates" ? "Exam-writing cheat sheet" : p.id === "exam-rapid-study" ? "All-in-one cram sheet" : "Past Year Paper"}</div>
           <h3>${p.title}</h3>
         </div>`).join("")}
     </div>
@@ -548,6 +579,13 @@ async function init(){
     grid.querySelectorAll(".qd-item").forEach(d => { d.open = willOpen; });
     btn.textContent = willOpen ? "Collapse all" : "Expand all";
     btn.dataset.qdToggle = willOpen ? "close" : "open";
+  });
+
+  $("#content").addEventListener("click", (e) => {
+    const jumpBtn = e.target.closest("[data-jump]");
+    if (!jumpBtn) return;
+    const target = document.getElementById(jumpBtn.dataset.jump);
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 }
 
