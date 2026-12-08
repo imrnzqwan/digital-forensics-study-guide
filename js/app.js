@@ -20,6 +20,7 @@ const EXTRA_PAGES = [
   { id: "crash-course",   file: "notes/crash-course.md",   title: "Crash Course — Start Here", icon: "⚡" },
   { id: "answer-templates", file: "notes/answer-templates.md", title: "Answer Templates — Quick Reference", icon: "🧷" },
   { id: "exam-rapid-study", file: null, title: "Exam Rapid Study — All Chapters", icon: "🚀" },
+  { id: "lecturer-tips", file: "notes/lecturer-tips.md", title: "Lecturer's Tips — Cross-Checked", icon: "🎯" },
   { id: "pastpaper-sem1", file: "notes/pastpaper-sem1.md", title: "Past Paper — Sem 1 2025/26 (Answered)", icon: "📄" },
   { id: "pastpaper-sem2", file: "notes/pastpaper-sem2.md", title: "Past Paper — Sem 2 2025/26 (Answered)", icon: "📄" },
   { id: "pastpaper-sem1-2425", file: "notes/pastpaper-sem1-2425.md", title: "Past Paper — Sem 1 2024/25 (Answered)", icon: "📄" },
@@ -278,7 +279,7 @@ function renderSidebar(){
   const crashList = $("#crash-list");
   if (crashList){
     crashList.innerHTML = "";
-    ["crash-course", "answer-templates", "exam-rapid-study"].forEach(id => {
+    ["crash-course", "answer-templates", "exam-rapid-study", "lecturer-tips"].forEach(id => {
       const page = EXTRA_PAGES.find(p => p.id === id);
       if (!page) return;
       const li = document.createElement("li");
@@ -334,7 +335,7 @@ function renderHome(){
     <div class="home-grid" style="margin-bottom:22px;">
       ${EXTRA_PAGES.map(p => `
         <div class="home-card" data-id="${p.id}" style="border-color:var(--accent);">
-          <div class="num">${p.icon} ${p.id === "crash-course" ? "Haven't started yet?" : p.id === "answer-templates" ? "Exam-writing cheat sheet" : p.id === "exam-rapid-study" ? "All-in-one cram sheet" : "Past Year Paper"}</div>
+          <div class="num">${p.icon} ${p.id === "crash-course" ? "Haven't started yet?" : p.id === "answer-templates" ? "Exam-writing cheat sheet" : p.id === "exam-rapid-study" ? "All-in-one cram sheet" : p.id === "lecturer-tips" ? "What the lecturer hinted at" : "Past Year Paper"}</div>
           <h3>${p.title}</h3>
         </div>`).join("")}
     </div>
