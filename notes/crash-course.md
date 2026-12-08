@@ -1,8 +1,8 @@
 # Crash Course — Start Here (Zero to Exam-Ready)
 
-This page is for one situation: **you haven't opened the slides yet and the exam is close.** It's built directly from the actual **Semester 1 and Semester 2 (2025/2026)** past papers, so instead of guessing what to study, you're studying exactly what gets asked.
-
-Read this page first (30–45 min), then drill the **Past Year Papers** pages, then use the chapter pages only to fill gaps.
+- This page is for one situation: **you haven't opened the slides yet and the exam is close.**
+- Built directly from the actual **Semester 1 and Semester 2 (2025/2026)** past papers, so instead of guessing what to study, you're studying exactly what gets asked.
+- Read this page first (30–45 min), then drill the **Past Year Papers** pages, then use the chapter pages only to fill gaps.
 
 ## The Exam Blueprint (same shape every semester)
 
@@ -25,15 +25,24 @@ Both real papers follow an identical structure — expect this again:
   <span><i style="background:#f0b429"></i> Section C — Case study (20 marks)</span>
 </div>
 
-Half the paper is Section B — that's where careful, countable-point writing wins or loses the most marks.
+- Half the paper is Section B — that's where careful, countable-point writing wins or loses the most marks.
 
-**Golden rule for Section B:** if it says "Explain THREE (3) reasons [6 marks]", that is **2 marks per reason**. Write exactly 3 labelled points (bold the keyword), 1–2 sentences each. Don't write one giant paragraph — markers scan for countable points.
+**Golden rule for Section B:**
+- If it says "Explain THREE (3) reasons [6 marks]", that is **2 marks per reason**.
+- Write exactly 3 labelled points (bold the keyword), 1–2 sentences each.
+- Don't write one giant paragraph — markers scan for countable points.
 
-**Golden rule for Section C:** always explicitly map evidence in the story → which **phase** (Identification/Preservation/Collection/Examination/Analysis/Presentation) it belongs to, and → which **named tool** you'd use. Case studies are marked on whether you *connect* the scenario details to real methodology, not generic theory. See the full step-by-step strategy below.
+**Golden rule for Section C:**
+- Always explicitly map evidence in the story → which **phase** (Identification/Preservation/Collection/Examination/Analysis/Presentation) it belongs to, and → which **named tool** you'd use.
+- Case studies are marked on whether you *connect* the scenario details to real methodology, not generic theory.
+- See the full step-by-step strategy below.
 
 ## Section C Strategy — Step by Step
 
-Section C is always **one big scenario (20 marks)**, split into (a)/(b)/(c). The scenario changes every semester — cyber café, phishing email, seized devices, an insider leak — but the shape of what's actually being tested doesn't. Work through it like this:
+- Section C is always **one big scenario (20 marks)**, split into (a)/(b)/(c).
+- The scenario changes every semester — cyber café, phishing email, seized devices, an insider leak — but the shape of what's actually being tested doesn't.
+
+Work through it like this:
 
 1. **Read the sub-questions (a)/(b)/(c) first — before you read the scenario paragraph.** This is the lecturer's own tip, and it works: once you know (b) is asking for "three network-level tools" or (c) wants you to "reconstruct the timeline," you read the scenario *actively*, hunting for the devices, people, and technical details each sub-part needs — instead of reading it once for general understanding and then having to re-read it to dig out specifics.
 2. **Underline every concrete detail as you read the scenario**: named devices (laptop, router, phone, server), named people/roles, specific technology mentioned (cloud storage, webmail, USB, a particular OS), anything already powered on/off, any dates or times. Section C is marked on whether your answer *uses* these details, not on how much generic theory you can recite.

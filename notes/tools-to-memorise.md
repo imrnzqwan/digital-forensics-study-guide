@@ -1,6 +1,8 @@
 # Tools You Need to Memorise
 
-Every forensic tool named across all 11 chapters, grouped by what it's used for. Section B/C questions regularly ask "name a tool used for X" or "give two examples of Y" — this page is the complete lookup table for exactly that. For the short "common exam-trap" version with wrong-answer warnings, see the [Crash Course](#/chapter/crash-course)'s Tool Cheat-Sheet.
+- Every forensic tool named across all 11 chapters, grouped by what it's used for.
+- Section B/C questions regularly ask "name a tool used for X" or "give two examples of Y" — this page is the complete lookup table for exactly that.
+- For the short "common exam-trap" version with wrong-answer warnings, see the [Crash Course](#/chapter/crash-course)'s Tool Cheat-Sheet.
 
 ## 💾 OS / Disk Forensic Suites
 
@@ -51,7 +53,11 @@ Every forensic tool named across all 11 chapters, grouped by what it's used for.
 | **Oxygen Forensic** | Mobile device forensics software installed as part of the acquisition workflow | [Ch 7](#/chapter/ch07) |
 | **Magnet AXIOM** | Mobile device forensics software (also has a Cloud edition — see below) | [Ch 7](#/chapter/ch07) |
 
-> Isolating a device from incoming signals: airplane mode, a paint can, a **Faraday bag**, or powering it off — a past paper asked for any **two** of these.
+Ways to isolate a device from incoming signals (a past paper asked for any **two**):
+- Airplane mode
+- A paint can
+- A **Faraday bag**
+- Powering it off
 
 ## ☁️ Cloud Forensics
 
@@ -62,7 +68,11 @@ Every forensic tool named across all 11 chapters, grouped by what it's used for.
 | **EnCase Enterprise** | Collects data remotely from the guest OS layer; best for IaaS data, **not** snapshot data | [Ch 7](#/chapter/ch07) |
 | **AccessData FTK** | Collects data remotely from the guest OS layer of the cloud | [Ch 7](#/chapter/ch07) |
 
-> Cloud snapshot analysis procedure: re-create cloud servers from each snapshot → image each server → hash with MD5/SHA-1 → compare hashes + MAC (Modified/Accessed/Created) times/permissions to see what changed.
+Cloud snapshot analysis procedure:
+- Re-create cloud servers from each snapshot
+- Image each server
+- Hash with MD5/SHA-1
+- Compare hashes + MAC (Modified/Accessed/Created) times/permissions to see what changed
 
 ## 📧 Email & Social Media Forensics
 
@@ -106,7 +116,12 @@ Every forensic tool named across all 11 chapters, grouped by what it's used for.
 | **CRC32** | — | Used alongside MD5/SHA for validating raw-format acquisitions |
 | **md5sum / sha1sum** | — | Linux command-line tools that generate the above hashes |
 
-> Procedure: image the evidence → generate the hash → write/photograph the hash on the documentation form → at the lab, match photos to the correct evidence item. Original and copy hash values **must match** to prove integrity.
+Procedure:
+- Image the evidence
+- Generate the hash
+- Write/photograph the hash on the documentation form
+- At the lab, match photos to the correct evidence item
+- Original and copy hash values **must match** to prove integrity
 
 ## 🪟 Windows / Linux Artefact & Registry Tools
 

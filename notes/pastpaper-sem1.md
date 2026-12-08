@@ -16,10 +16,14 @@ CCSB5223 Computer Forensics · Final Examination · December 2025 · 100 marks �
 **Answer: B — It supports evidence admissibility in court.** Documentation (chain of custody, procedures followed, tools used) is what allows a court to trust that evidence wasn't tampered with. <a class="ch-link ch-link--mini" href="#/chapter/ch02-1" title="Chapter 3: Investigation Methodology">📖 Ch 3</a>
 
 **4. Which of the following actions would violate standard forensic procedure?**
-**Answer: B — Performing analysis directly on the original evidence media.** Analysis must always be done on a verified forensic copy; the original is preserved untouched. (A, C, D are all correct practice.) <a class="ch-link ch-link--mini" href="#/chapter/ch03" title="Chapter 6: Data Acquisition">📖 Ch 6</a>
+**Answer: B — Performing analysis directly on the original evidence media.**
+- Analysis must always be done on a verified forensic copy; the original is preserved untouched.
+- A, C, and D are all correct practice. <a class="ch-link ch-link--mini" href="#/chapter/ch03" title="Chapter 6: Data Acquisition">📖 Ch 6</a>
 
 **5. Which forensic tool is MOST suitable for recovering deleted files from a hard drive?**
-**Answer: B — Autopsy.** It's a disk/file-system examination platform (built on The Sleuth Kit) designed for recovering deleted files and file-system artefacts. Cain & Abel (password cracking) and Nmap (network scanning) are unrelated to disk recovery. <a class="ch-link ch-link--mini" href="#/chapter/ch02-34" title="Chapter 5: Policies, Ethics & Tools">📖 Ch 5</a>
+**Answer: B — Autopsy.**
+- It's a disk/file-system examination platform (built on The Sleuth Kit) designed for recovering deleted files and file-system artefacts.
+- Cain & Abel (password cracking) and Nmap (network scanning) are unrelated to disk recovery. <a class="ch-link ch-link--mini" href="#/chapter/ch02-34" title="Chapter 5: Policies, Ethics & Tools">📖 Ch 5</a>
 
 **6. In mobile device forensics, what is the primary reason to place the device in airplane mode?**
 **Answer: C — To prevent remote wiping or data alteration.** Isolating the device from cellular/Wi-Fi stops a remote-wipe command or sync from altering evidence. <a class="ch-link ch-link--mini" href="#/chapter/ch02-2" title="Chapter 4: Digital Evidence">📖 Ch 4</a>
@@ -49,7 +53,9 @@ CCSB5223 Computer Forensics · Final Examination · December 2025 · 100 marks �
 **Answer: B — Capture relevant logs and escalate through proper investigation channels.** Preserve evidence first and follow proper process — never publicly accuse, mass-disconnect, or announce on social media. <a class="ch-link ch-link--mini" href="#/chapter/ch05" title="Chapter 8: Network Forensics">📖 Ch 8</a>
 
 **15. Which principle ensures that forensic evidence is collected and handled without altering its original state?**
-**Answer: B — Integrity principle.** This is the *principle* (the "why"); chain of custody (A) is the *documentation trail* that proves integrity was maintained — the question asks specifically about the principle itself, so don't confuse the two in your own answers. <a class="ch-link ch-link--mini" href="#/chapter/ch02-1" title="Chapter 3: Investigation Methodology">📖 Ch 3</a>
+**Answer: B — Integrity principle.**
+- This is the *principle* (the "why"); chain of custody (A) is the *documentation trail* that proves integrity was maintained.
+- The question asks specifically about the principle itself, so don't confuse the two in your own answers. <a class="ch-link ch-link--mini" href="#/chapter/ch02-1" title="Chapter 3: Investigation Methodology">📖 Ch 3</a>
 
 ## Section B: Structured Questions (50 marks)
 
@@ -63,10 +69,15 @@ CCSB5223 Computer Forensics · Final Examination · December 2025 · 100 marks �
 3. **Location/GPS data** (geotagged photos, location history, Wi-Fi association logs) — places the device (and likely the suspect) at specific locations and times, useful for corroborating or contradicting a suspect's account.
 
 **(b) Describe the MAIN challenge of extracting data from encrypted mobile devices. [2 marks]**
-Modern devices (Android File-Based Encryption, iOS Data Protection) bind the decryption key to secure hardware (e.g. Secure Enclave) and the user's passcode/biometrics. Without that credential, investigators cannot decrypt the data directly; brute-forcing the passcode risks triggering an auto-wipe after a set number of failed attempts, and specialist tools or vendor cooperation may be required.
+- Modern devices (Android File-Based Encryption, iOS Data Protection) bind the decryption key to secure hardware (e.g. Secure Enclave) and the user's passcode/biometrics.
+- Without that credential, investigators cannot decrypt the data directly.
+- Brute-forcing the passcode risks triggering an auto-wipe after a set number of failed attempts, and specialist tools or vendor cooperation may be required.
 
 **(c) Recommend the BEST tools for mobile data acquisition/analysis and justify. [2 marks]**
-**Cellebrite UFED** and/or **Magnet AXIOM** — justified because they support a very wide range of device models/OS versions for both logical and physical extraction, can parse app databases and cloud-synced artefacts automatically, and are court-validated/widely accepted as forensically sound.
+- **Cellebrite UFED** and/or **Magnet AXIOM**.
+- They support a very wide range of device models/OS versions for both logical and physical extraction.
+- They can parse app databases and cloud-synced artefacts automatically.
+- They are court-validated/widely accepted as forensically sound.
 
 ### Question 2 — Windows Memory/Volatile Data (10 marks)
 
@@ -78,7 +89,9 @@ Modern devices (Android File-Based Encryption, iOS Data Protection) bind the dec
 3. **Logged-in users, open files, and encryption keys held in RAM** — volatile data like this is lost the instant the machine powers off, so it must be captured live; it can also reveal passwords/keys needed to unlock encrypted volumes.
 
 **(b) Suggest the MOST suitable tool for examining a Windows memory dump and justify. [4 marks]**
-**Volatility** — it is an open-source, plugin-based memory-forensics framework built specifically to parse raw RAM images across Windows versions: `pslist`/`pstree` for process trees, `netscan` for network connections, `malfind` for injected/hidden code, and registry-from-memory parsing. It is free, extensively documented, widely used/accepted in court, and actively maintained by the community — making results both reproducible and defensible.
+- **Volatility** — an open-source, plugin-based memory-forensics framework built specifically to parse raw RAM images across Windows versions.
+- `pslist`/`pstree` for process trees, `netscan` for network connections, `malfind` for injected/hidden code, and registry-from-memory parsing.
+- It is free, extensively documented, widely used/accepted in court, and actively maintained by the community — making results both reproducible and defensible.
 
 ### Question 3 — Steganography vs. Digital Watermarking (10 marks)
 
@@ -102,7 +115,8 @@ Modern devices (Android File-Based Encryption, iOS Data Protection) bind the dec
 
 **Analyse the effectiveness and discuss FIVE (5) improvements. [10 marks — 2 marks each]**
 
-The report as described is **weak**: it shows raw screenshots of logs and transfer records but never explains *how* each artefact actually supports the stated conclusion — this fails the basic standard that a report must be understandable and persuasive to a non-technical reader (management, judge, jury), not just technically accurate.
+- The report as described is **weak**: it shows raw screenshots of logs and transfer records but never explains *how* each artefact actually supports the stated conclusion.
+- This fails the basic standard that a report must be understandable and persuasive to a non-technical reader (management, judge, jury), not just technically accurate.
 
 Five improvements:
 1. **Add explanatory captions/annotations** under every screenshot stating exactly what it shows and how it supports the specific conclusion drawn.
@@ -128,7 +142,10 @@ Five improvements:
 *Scenario: Amin investigates a suspicious "update your payment information" email sent to a senior executive, impersonating a regular supplier.*
 
 **(a) Explain the purpose of analysing an email header. [3 marks]**
-To trace the message's true path and origin (originating IP, relay/`Received` chain), verify whether the sending domain is actually authorised to send on behalf of the claimed sender (SPF/DKIM/DMARC results), and detect signs of spoofing or manipulation (mismatched `From`/`Reply-To`, forged relay entries) — in short, to determine whether the email is genuine or part of a phishing attack.
+- To trace the message's true path and origin (originating IP, relay/`Received` chain).
+- To verify whether the sending domain is actually authorised to send on behalf of the claimed sender (SPF/DKIM/DMARC results).
+- To detect signs of spoofing or manipulation (mismatched `From`/`Reply-To`, forged relay entries).
+- In short: to determine whether the email is genuine or part of a phishing attack.
 
 **(b) Given this header extract, identify and explain THREE (3) suspicious indicators. [6 marks — 2 marks each]**
 ```
@@ -162,7 +179,9 @@ Subject: Urgent: Account Verification Required
 4. **Contact the real supplier directly through a separately verified channel** (a known phone number, not any contact info from the suspicious email) to confirm whether they actually sent it.
 
 **(d) Why is an attachment named `invoice.pdf.exe` suspicious? [3 marks]**
-It uses a **double extension to disguise an executable as a document**. Windows often hides the final file extension by default, so the user sees only `invoice.pdf` and assumes it's a harmless PDF — but it is actually a `.exe` program, and opening it executes arbitrary code (very likely malware) rather than displaying a document.
+- It uses a **double extension to disguise an executable as a document**.
+- Windows often hides the final file extension by default, so the user sees only `invoice.pdf` and assumes it's a harmless PDF.
+- It is actually a `.exe` program, and opening it executes arbitrary code (very likely malware) rather than displaying a document.
 
 **(e) Recommend TWO (2) solutions to prevent similar phishing incidents. [4 marks]**
 1. **Technical email controls** — enforce SPF/DKIM/DMARC validation at the mail gateway to automatically quarantine spoofed mail, paired with a secure email gateway that sandboxes/blocks risky attachment types (e.g. double extensions, executables).

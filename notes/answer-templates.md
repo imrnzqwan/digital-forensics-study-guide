@@ -1,6 +1,7 @@
 # Answer Templates — Quick Reference
 
-Don't write paragraphs from scratch in the exam. Match the phrasing of the question to a row below, then fill in the blanks.
+- Don't write paragraphs from scratch in the exam.
+- Match the phrasing of the question to a row below, then fill in the blanks.
 
 ## By Question Phrasing
 

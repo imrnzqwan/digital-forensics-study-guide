@@ -1,14 +1,19 @@
 # Lecturer's Tips — Cross-Checked Against 5 Past Papers
 
-The lecturer shared a slide of likely exam topics, plus a diagram comparing the two Static Acquisition methods (Using Software vs. Using Hardware). This page takes every tip on that slide and checks it against all 5 answered past papers (Sem 1 2023/24, Sem 2 2023/24, Sem 1 2024/25, Sem 1 2025/26, Sem 2 2025/26) so you know exactly which tips are proven, recurring territory — and which ones have **never been asked before**, which usually means they're new this time.
+- The lecturer shared a slide of likely exam topics, plus a diagram comparing the two Static Acquisition methods (Using Software vs. Using Hardware).
+- This page checks every tip on that slide against all 5 answered past papers (Sem 1 2023/24, Sem 2 2023/24, Sem 1 2024/25, Sem 1 2025/26, Sem 2 2025/26).
+- Shows exactly which tips are proven, recurring territory — and which ones have **never been asked before**, which usually means they're new this time.
 
 ## ⚠️ Never Tested — Study These Extra Carefully
 
-> **1. Distinguish computer forensics from digital forensics** — zero hits across all 5 past papers. It is Potential Exam Question #1 in [Chapter 1](#/chapter/ch01), so the content exists in your notes — it just hasn't been *asked* before. Make sure you can answer it cold.
-
-> **2. The role of crime scene (CS) sketching** — zero hits across all 5 past papers. Nothing in the past-paper record tests this at all. This is the single biggest blind spot on the lecturer's list — review [Chapter 2A](#/chapter/ch02-0) (First Responder SOP) specifically for this.
-
-Everything else on the slide has appeared — most of it repeatedly.
+- **1. Distinguish computer forensics from digital forensics**
+  - Zero hits across all 5 past papers.
+  - It is Potential Exam Question #1 in [Chapter 1](#/chapter/ch01), so the content exists in your notes — it just hasn't been *asked* before.
+  - Make sure you can answer it cold.
+- **2. The role of crime scene (CS) sketching**
+  - Zero hits across all 5 past papers — nothing in the past-paper record tests this at all.
+  - This is the single biggest blind spot on the lecturer's list — review [Chapter 2A](#/chapter/ch02-0) (First Responder SOP) specifically for this.
+- Everything else on the slide has appeared — most of it repeatedly.
 
 ## Tip-by-Tip Breakdown
 
@@ -57,9 +62,10 @@ Past-paper coverage:
 - [Sem 1 2023/24](#/chapter/pastpaper-sem1-2324) Q10 and [Sem 2 2023/24](#/chapter/pastpaper-sem2-2324) Q4 — forensic image purpose
 
 ### One more tip: question-reading order for Section C
-> *"Read the sub-questions before you read the scenario(s), then read the scenario, finally, read the questions again."*
-
-This is already built into the [Crash Course](#/chapter/crash-course)'s **Section C Strategy — Step by Step** section — it's step 1 there.
+- Read the sub-questions before you read the scenario(s).
+- Read the scenario.
+- Finally, read the questions again.
+- Already built into the [Crash Course](#/chapter/crash-course)'s **Section C Strategy — Step by Step** section — it's step 1 there.
 
 ## Coverage At a Glance
 
@@ -76,4 +82,7 @@ This is already built into the [Crash Course](#/chapter/crash-course)'s **Sectio
 | 9. Static acquisition (software/hardware) | ✅ Most heavily tested topic overall |
 | Read sub-questions before scenario | ✅ Built into Section C Strategy |
 
-**Bottom line:** 7 of the 9 content tips are proven, recurring exam territory — the chapter notes and past papers already cover them well. The two flagged with ⚠️ have never shown up in 5 papers' worth of history, which is exactly why the lecturer called them out — treat them as the most likely source of a genuinely new question this semester.
+**Bottom line:**
+- 7 of the 9 content tips are proven, recurring exam territory — the chapter notes and past papers already cover them well.
+- The two flagged with ⚠️ have never shown up in 5 papers' worth of history, which is exactly why the lecturer called them out.
+- Treat them as the most likely source of a genuinely new question this semester.

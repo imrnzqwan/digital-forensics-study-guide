@@ -7,16 +7,23 @@ CCSB5223 Computer Forensic · Final Examination · May 2026 · 100 marks · 2h30
 ## Section A: Multiple Choice (15 × 2 marks = 30 marks)
 
 **1. PRIMARY reason for a hardware write-blocker during acquisition?**
-**Answer: B — To ensure that no data is accidentally written to the original evidence media.** This is its entire purpose; it doesn't speed up imaging, decrypt BitLocker, or enable antivirus scans. <a class="ch-link ch-link--mini" href="#/chapter/ch03" title="Chapter 6: Data Acquisition">📖 Ch 6</a>
+**Answer: B — To ensure that no data is accidentally written to the original evidence media.**
+- This is its entire purpose.
+- It doesn't speed up imaging, decrypt BitLocker, or enable antivirus scans. <a class="ch-link ch-link--mini" href="#/chapter/ch03" title="Chapter 6: Data Acquisition">📖 Ch 6</a>
 
 **2. BEST description of "Hashing" in a forensic investigation?**
 **Answer: B — It serves as a unique digital fingerprint to verify evidence integrity.** Not compression, not encryption, not filename-hiding. <a class="ch-link ch-link--mini" href="#/chapter/ch02-1" title="Chapter 3: Investigation Methodology">📖 Ch 3</a>
 
 **3. Suspect's laptop is logged into a hidden encrypted volume. Following Order of Volatility, MOST appropriate next step?**
-**Answer: B — Perform a live memory (RAM) capture to secure encryption keys and active connections.** Pulling the plug or shutting down loses the decryption key held only in RAM — once lost, the encrypted volume may become permanently inaccessible. RAM must be captured *before* anything else here. <a class="ch-link ch-link--mini" href="#/chapter/ch03" title="Chapter 6: Data Acquisition">📖 Ch 6</a>
+**Answer: B — Perform a live memory (RAM) capture to secure encryption keys and active connections.**
+- Pulling the plug or shutting down loses the decryption key held only in RAM — once lost, the encrypted volume may become permanently inaccessible.
+- RAM must be captured *before* anything else here. <a class="ch-link ch-link--mini" href="#/chapter/ch03" title="Chapter 6: Data Acquisition">📖 Ch 6</a>
 
 **4. Isolating an unlocked mobile phone found at a scene — BEST action?**
-**Answer: B — Place it in a Faraday bag or enable Airplane Mode to prevent remote wiping.** Never power it off (loses volatile state, may trigger lock screen on reboot), never connect it to any network, never factory reset. <a class="ch-link ch-link--mini" href="#/chapter/ch02-2" title="Chapter 4: Digital Evidence">📖 Ch 4</a>
+**Answer: B — Place it in a Faraday bag or enable Airplane Mode to prevent remote wiping.**
+- Never power it off (loses volatile state, may trigger lock screen on reboot).
+- Never connect it to any network.
+- Never factory reset. <a class="ch-link ch-link--mini" href="#/chapter/ch02-2" title="Chapter 4: Digital Evidence">📖 Ch 4</a>
 
 **5. Reconstructing a sequence of web-browsing activity from network packet captures — which tool?**
 **Answer: C — Wireshark.** It's the only option among the four built to inspect network packet captures directly. <a class="ch-link ch-link--mini" href="#/chapter/ch05" title="Chapter 8: Network Forensics">📖 Ch 8</a>
@@ -49,7 +56,9 @@ CCSB5223 Computer Forensic · Final Examination · May 2026 · 100 marks · 2h30
 **Answer: B — The sender likely manually altered their local system clock to manipulate the timeline.** This is treated as a timeline-manipulation red flag in this course — always flag a `Date`/`Received` mismatch as suspicious rather than assuming an innocent timezone issue. <a class="ch-link ch-link--mini" href="#/chapter/ch06" title="Chapter 9: Email & Social Media Forensics">📖 Ch 9</a>
 
 **15. Designing a Forensic Readiness Plan for a firm handling sensitive source code — which "Creation" step is most vital for prosecuting a future insider threat?**
-**Answer: B — Implementing a centralized, write-only logging server for all endpoint activities.** Centralised, tamper-resistant (write-only) logs are what actually produce usable, trustworthy evidence later — an expensive workstation, an NDA, or standard antivirus don't, by themselves, create forensic evidence. <a class="ch-link ch-link--mini" href="#/chapter/ch02-1" title="Chapter 3: Investigation Methodology">📖 Ch 3</a>
+**Answer: B — Implementing a centralized, write-only logging server for all endpoint activities.**
+- Centralised, tamper-resistant (write-only) logs are what actually produce usable, trustworthy evidence later.
+- An expensive workstation, an NDA, or standard antivirus don't, by themselves, create forensic evidence. <a class="ch-link ch-link--mini" href="#/chapter/ch02-1" title="Chapter 3: Investigation Methodology">📖 Ch 3</a>
 
 ## Section B: Subjective Questions (50 marks)
 
@@ -100,10 +109,17 @@ CCSB5223 Computer Forensic · Final Examination · May 2026 · 100 marks · 2h30
 <div class="ch-link-row"><a class="ch-link" href="#/chapter/ch07">📖 Related: Ch 10 — Various Internet Forensics</a></div>
 
 **(a) How can investigators collect mobile device evidence to determine if confidential data was accessed/transferred? [5 marks]**
-Isolate the device first (Airplane Mode/Faraday bag) to preserve its state, then perform logical/physical extraction with a tool such as Cellebrite UFED, Magnet AXIOM, or Oxygen Forensic Detective. Extract: the installed cloud-storage app's local cache/database, authentication tokens and app logs, browser history/cookies showing access to the cloud site, Wi-Fi association logs tying the device to the corporate network at the relevant times, and any locally cached thumbnails/copies of the uploaded files as corroborating evidence.
+- Isolate the device first (Airplane Mode/Faraday bag) to preserve its state, then perform logical/physical extraction with a tool such as Cellebrite UFED, Magnet AXIOM, or Oxygen Forensic Detective.
+- Extract the installed cloud-storage app's local cache/database, and authentication tokens and app logs.
+- Extract browser history/cookies showing access to the cloud site.
+- Extract Wi-Fi association logs tying the device to the corporate network at the relevant times.
+- Extract any locally cached thumbnails/copies of the uploaded files as corroborating evidence.
 
 **(b) How can investigators analyse cloud logs/files/account activity to confirm upload/sharing/sync? [5 marks]**
-Request the cloud provider's server-side logs (via subpoena/legal process where the provider is overseas), which show login IPs, timestamps, and device identifiers for every session. Review the account's file upload/share/sync activity log for exact filenames and times. Check the account's authorised-app/API-token list for any unusual third-party access. Finally, cross-reference the device identifiers and timestamps in the cloud account's logs against the mobile device's own extracted session data and the company's network access logs, to confirm the *same* device performed the upload during the suspected window.
+- Request the cloud provider's server-side logs (via subpoena/legal process where the provider is overseas), which show login IPs, timestamps, and device identifiers for every session.
+- Review the account's file upload/share/sync activity log for exact filenames and times.
+- Check the account's authorised-app/API-token list for any unusual third-party access.
+- Cross-reference the device identifiers and timestamps in the cloud account's logs against the mobile device's own extracted session data and the company's network access logs, to confirm the *same* device performed the upload during the suspected window.
 
 ### Question 5 — JPEG Hex Analysis (10 marks)
 
@@ -142,14 +158,19 @@ Request the cloud provider's server-side logs (via subpoena/legal process where 
 <p style="margin:4px 0 14px;font-size:0.85rem;color:var(--text-dim)">Only the leading 4 bytes were swapped out — <code>JFIF</code> and the quantization-table marker <code>FF DB 00 43</code> survive untouched further in, which is why the file is recoverable rather than corrupted.</p>
 
 **(a) How does metadata help determine whether a JPEG has been modified? [2 marks]**
-A standard JPEG carries structural markers at predictable positions (e.g. the `JFIF`/`EXIF` header right after the Start-of-Image marker). If these markers are missing, reordered, or inconsistent with the file's actual content/structure — or the file's declared type doesn't match its real signature — that mismatch is a strong indicator the file was deliberately edited or tampered with.
+- A standard JPEG carries structural markers at predictable positions (e.g. the `JFIF`/`EXIF` header right after the Start-of-Image marker).
+- If these markers are missing, reordered, or inconsistent with the file's actual content/structure — or the file's declared type doesn't match its real signature — that mismatch is a strong indicator the file was deliberately edited or tampered with.
 
 **(b) Based on Figure 1, identify TWO (2) anomalies. [3 marks — 1.5 each]**
 1. A legitimate JPEG must begin with the **SOI + APP0 marker bytes `FF D8 FF E0`**. Here the file instead begins with **`AA BB CC DD`** — the correct starting magic bytes have been overwritten/replaced with non-standard bytes, so the file won't be recognised as a JPEG by normal tools/viewers.
 2. Despite that, the **`JFIF` ASCII string and the quantization-table marker (`FF DB 00 43`)** still appear intact just a few bytes later. This shows the change was a small, deliberate edit to just the leading bytes (not random corruption of the whole file) — consistent with someone intentionally disguising/hiding the image rather than the file being accidentally damaged.
 
 **(c) Analyse the significance of the JFIF header and how an examiner could use it to reconstruct/validate the original image. [5 marks]**
-The surviving `JFIF` string confirms this file was originally created as a standard **JPEG File Interchange Format** image, with its usual internal structure (APP0 metadata, quantization tables, Huffman tables, scan data) intact beyond the first few bytes. Because only the leading 4 bytes were altered (replacing the real `FF D8 FF E0` signature with `AA BB CC DD`) while the rest of the structure appears standard, an examiner can conclude the file is very likely **recoverable**: using a hex editor, manually restore the correct SOI+APP0 bytes at the start of the file, then attempt to open it in an image viewer or run it through forensic file-carving tools (e.g. Autopsy/Scalpel/PhotoRec, which search for valid JPEG headers and reconstruct images from them) to confirm the rest of the structure parses correctly — successfully rendering the image is itself validation that the reconstruction worked and that this was a deliberate header-based concealment technique, not file corruption.
+- The surviving `JFIF` string confirms this file was originally created as a standard **JPEG File Interchange Format** image, with its usual internal structure (APP0 metadata, quantization tables, Huffman tables, scan data) intact beyond the first few bytes.
+- Because only the leading 4 bytes were altered (replacing the real `FF D8 FF E0` signature with `AA BB CC DD`) while the rest of the structure appears standard, an examiner can conclude the file is very likely **recoverable**.
+- Using a hex editor, manually restore the correct SOI+APP0 bytes at the start of the file.
+- Attempt to open it in an image viewer, or run it through forensic file-carving tools (e.g. Autopsy/Scalpel/PhotoRec, which search for valid JPEG headers and reconstruct images from them) to confirm the rest of the structure parses correctly.
+- Successfully rendering the image is itself validation that the reconstruction worked and that this was a deliberate header-based concealment technique, not file corruption.
 
 ## Section C: Case Study — CyberTech Solutions / Mr. Daniel (20 marks)
 
@@ -173,7 +194,17 @@ The surviving `JFIF` string confirms this file was originally created as a stand
 - **Network/internet activity**: Inspect captured traffic with **Wireshark**; review **firewall/IDS logs** (e.g. Snort/pfSense) for the connection to the overseas IP; use **NetFlow analysis** for the outbound transfer volume/pattern; extract browser history and temporary internet files (cloud file-sharing site visits, uploaded-document fragments) with a browser-forensics tool or Autopsy's web-artefact module.
 
 **(c) Reconstruct the sequence of events and outline the court-ready report. [6 marks]**
-Build one chronological timeline: **after-hours login (Event Logs) → USB device connected (Registry) → confidential files accessed then deleted (file-system timestamps) → archiving tool executed (Prefetch) → deleted ZIP archives recovered (file carving) → cloud file-sharing site visited (browser history) → fragments of the uploaded documents found in temporary internet files → late-night large outbound encrypted transfer to the overseas IP (network/firewall logs) → phone connects to company Wi-Fi in the same window, holding the cloud app and screenshots of the design docs → emails sent to an unknown external contact with an encrypted attachment.**
+Build one chronological timeline:
+- After-hours login (Event Logs)
+- USB device connected (Registry)
+- Confidential files accessed then deleted (file-system timestamps)
+- Archiving tool executed (Prefetch)
+- Deleted ZIP archives recovered (file carving)
+- Cloud file-sharing site visited (browser history)
+- Fragments of the uploaded documents found in temporary internet files
+- Late-night large outbound encrypted transfer to the overseas IP (network/firewall logs)
+- Phone connects to company Wi-Fi in the same window, holding the cloud app and screenshots of the design docs
+- Emails sent to an unknown external contact with an encrypted attachment
 
 **Visualised — the same chain, as a court-ready timeline:**
 
@@ -189,6 +220,11 @@ Build one chronological timeline: **after-hours login (Event Logs) → USB devic
   <div class="timeline-item"><div class="timeline-dot">9</div><div class="timeline-content"><b>Emails sent to unknown external contact</b><span class="tl-sub">Encrypted attachment</span></div></div>
 </div>
 
-Because these are independent evidence sources (host, network, mobile, email) that all align to the same narrow time windows, they corroborate each other and support the conclusion that Daniel exfiltrated data through multiple channels.
+- Because these are independent evidence sources (host, network, mobile, email) that all align to the same narrow time windows, they corroborate each other and support the conclusion that Daniel exfiltrated data through multiple channels.
 
-For the **report**, structure it as: Executive Summary → Scope & Methodology → Evidence Collected (each item numbered as an exhibit, with its hash value) → Detailed Findings per source → Correlated Timeline (table or diagram) → Conclusion → Appendices (full logs/screenshots). Write findings in clear, largely non-technical language, separate established **facts** from **inferences**, back every claim with a specific exhibit reference, and have the report independently peer-reviewed (a QA step) before it is submitted — so it holds up under cross-examination in court.
+For the **report**, structure it as:
+- Executive Summary → Scope & Methodology → Evidence Collected (each item numbered as an exhibit, with its hash value) → Detailed Findings per source → Correlated Timeline (table or diagram) → Conclusion → Appendices (full logs/screenshots).
+- Write findings in clear, largely non-technical language.
+- Separate established **facts** from **inferences**.
+- Back every claim with a specific exhibit reference.
+- Have the report independently peer-reviewed (a QA step) before it is submitted — so it holds up under cross-examination in court.
