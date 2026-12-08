@@ -253,6 +253,7 @@ function getExamQuestions(id){
   if (!section) return [];
   return section.split("\n")
     .map(l => l.replace(/^\s*[-*\d.]+\s*/, "").trim())
+    .map(l => l.split(/\*\*Answer:\*\*/)[0].trim())
     .filter(l => l.length > 8);
 }
 

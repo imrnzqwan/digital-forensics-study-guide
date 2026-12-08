@@ -2,7 +2,7 @@
 
 This page is for one situation: **you haven't opened the slides yet and the exam is close.** It's built directly from the actual **Semester 1 and Semester 2 (2025/2026)** past papers, so instead of guessing what to study, you're studying exactly what gets asked.
 
-Read this page first (30–45 min), then drill the two **Past Year Papers** pages, then use the chapter pages only to fill gaps.
+Read this page first (30–45 min), then drill the **Past Year Papers** pages, then use the chapter pages only to fill gaps.
 
 ## The Exam Blueprint (same shape every semester)
 
@@ -29,7 +29,21 @@ Half the paper is Section B — that's where careful, countable-point writing wi
 
 **Golden rule for Section B:** if it says "Explain THREE (3) reasons [6 marks]", that is **2 marks per reason**. Write exactly 3 labelled points (bold the keyword), 1–2 sentences each. Don't write one giant paragraph — markers scan for countable points.
 
-**Golden rule for Section C:** always explicitly map evidence in the story → which **phase** (Identification/Preservation/Collection/Examination/Analysis/Presentation) it belongs to, and → which **named tool** you'd use. Case studies are marked on whether you *connect* the scenario details to real methodology, not generic theory.
+**Golden rule for Section C:** always explicitly map evidence in the story → which **phase** (Identification/Preservation/Collection/Examination/Analysis/Presentation) it belongs to, and → which **named tool** you'd use. Case studies are marked on whether you *connect* the scenario details to real methodology, not generic theory. See the full step-by-step strategy below.
+
+## Section C Strategy — Step by Step
+
+Section C is always **one big scenario (20 marks)**, split into (a)/(b)/(c). The scenario changes every semester — cyber café, phishing email, seized devices, an insider leak — but the shape of what's actually being tested doesn't. Work through it like this:
+
+1. **Read the sub-questions (a)/(b)/(c) first — before you read the scenario paragraph.** This is the lecturer's own tip, and it works: once you know (b) is asking for "three network-level tools" or (c) wants you to "reconstruct the timeline," you read the scenario *actively*, hunting for the devices, people, and technical details each sub-part needs — instead of reading it once for general understanding and then having to re-read it to dig out specifics.
+2. **Underline every concrete detail as you read the scenario**: named devices (laptop, router, phone, server), named people/roles, specific technology mentioned (cloud storage, webmail, USB, a particular OS), anything already powered on/off, any dates or times. Section C is marked on whether your answer *uses* these details, not on how much generic theory you can recite.
+3. **Check the command word and mark allocation for each sub-part before writing** — same rule as Section B. "Discuss FOUR (4) challenges [8 marks]" = 2 marks per challenge = four clearly separated, bolded points, 1–2 sentences each. A sub-part worth 2–4 marks wants a short, direct answer (define/list); one worth 8–10 marks wants a fully worked, multi-point answer.
+4. **Recognise which recurring Section C shape you're in, and answer in that shape:**
+   - **Apply-the-methodology shape** — "apply a systematic investigation methodology," "explain the steps to acquire the evidence." Walk the six phases **Identification → Preservation → Collection → Examination → Analysis → Presentation** in order, explicitly labelling which phase each action belongs to.
+   - **Name-the-tool shape** — "tools/techniques for each evidence source." Always name a **real tool** per evidence type — FTK Imager/EnCase for a disk image, Cellebrite UFED/Magnet AXIOM for a mobile device, Wireshark/firewall logs for network traffic, RegRipper for the registry. A correct description with no named tool loses marks here.
+   - **Ethics/legal shape** — "evaluate privacy considerations," "propose recommendations." Anchor the answer in Malaysia's actual legal framework (**PDPA 2010** for personal data, an **Acceptable Use Policy** for consent/monitoring) instead of a generic "respect privacy" statement, and make each recommendation a concrete action (e.g. "post a CCTV/monitoring notice," "restrict log access to authorised staff only").
+5. **Always close with the "so what."** Whatever the final sub-part asks — reconstruct a timeline, outline the report, recommend improvements — tie it explicitly back to the specific people/devices/events named in the scenario. A generic answer that would work for *any* case study is the single biggest way marks get lost in Section C.
+6. **Budget your time.** Section C is 20% of the paper's marks — give it roughly 20% of your time (≈30 of 150 minutes, or 25 of 125). If you're running short, answer the highest-mark sub-part first; partial, clearly labelled points on every sub-part beat one perfect sub-part and two blank ones.
 
 ## The 12 Things That Appear in Almost Every Paper
 
